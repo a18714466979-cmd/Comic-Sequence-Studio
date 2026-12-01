@@ -2,9 +2,11 @@
 
 面向 **字节跳动 Seedance 2.0** 的 Windows / macOS 漫剧工具台。把一集定稿带进来，拆成分镜和故事板组，复用角色、场景和道具，最后交付每组的参考图与视频提示词。已有分镜、图片或交付 ZIP 时，可以直接从对应工序开始。
 
+> **持续更新中**　部分功能和操作方式会随版本调整。请按成片对白语言选择 [中文漫剧 Skill][zh-storyboard-guide] 或 [英文漫剧 Skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
+
 **[Windows x64 EXE][win-exe] · [Mac Apple 芯片 DMG][mac-arm] · [Mac Intel DMG][mac-intel]**
 
-[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [中文故事板 Skill 教程][zh-storyboard-guide] · [英文故事板 Skill 说明][en-storyboard-guide] · [电商信息流复刻教程][ecommerce-guide] · [更新日志][changes] · [漫剧工具台源码][source] · [English](#english)
+[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [电商信息流复刻教程][ecommerce-guide] · [更新日志][changes] · [漫剧工具台源码][source] · [English](#english)
 
 ## 第一次打开
 
@@ -63,9 +65,11 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.
 
+> **In active development.** Features and workflows may change between releases. Choose the [Chinese motion comic Skill][zh-storyboard-guide] or the [English motion comic Skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
+
 **[Windows x64 EXE][win-exe] · [Mac DMG for Apple silicon][mac-arm] · [Mac DMG for Intel][mac-intel]**
 
-[All v2.9.1 downloads and release notes][release] · [Original Windows ZIP][trial] · [User guide][guide] · [Chinese storyboard skill guide][zh-storyboard-guide] · [English storyboard skill guide][en-storyboard-guide] · [E-commerce recreation guide][ecommerce-guide] · [Changelog][changes] · [Workbench source][source]
+[All v2.9.1 downloads and release notes][release] · [Original Windows ZIP][trial] · [User guide][guide] · [E-commerce recreation guide][ecommerce-guide] · [Changelog][changes] · [Workbench source][source]
 
 1. Choose the download for your computer. On Windows x64, run the EXE installer and open **Comic Sequence Studio** from the Start menu. This installer has no publisher signature. On Mac, choose **Apple menu → About This Mac** to check the chip, open the matching DMG and drag the app into **Applications**. The EXE and both DMGs include Python. On Mac, the Director Desk opens a bundled local page in the default browser. The Mac app is ad hoc signed and has not been notarized by Apple. If macOS blocks the first launch, see [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
 
