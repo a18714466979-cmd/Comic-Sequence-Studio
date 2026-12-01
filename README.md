@@ -7,6 +7,8 @@
 > **桌面版 · API 接入**　AI 拆镜、图片审核和生图功能需要在「API 接入」中配置对应的模型服务。
 >
 > **直接在对话里制作**　按上方的中文或英文 Skill 指南，打开 [ChatGPT Work](https://chatgpt.com/) 或 [豆包工作](https://www.doubao.com/work)。在 ChatGPT Work 输入 `@` 选择已加载的 Skill。在豆包工作可尝试导入本地 Skill，也可把指南、剧本和参考图发到任务里，分步完成分镜和生图。
+>
+> **豆包生图 · Seedream 5.5**　豆包 App 或网页版可在「图像生成」里选择该模型，豆包工作可在「技能」里查找，入口以客户端显示为准。先确认分镜和参考图，再按组生成故事板或补资产，出图后逐格核对人物、机位和道具。[字节跳动官方说明](https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5?view_from=content_recommend)
 
 **[Windows x64 EXE][win-exe] · [Mac Apple 芯片 DMG][mac-arm] · [Mac Intel DMG][mac-intel]**
 
@@ -74,6 +76,8 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 > **Desktop app · API setup.** Configure the model services under **API Connections** for AI shot breakdown, image review, and image generation.
 >
 > **Work in a chat.** Follow the Chinese or English Skill guide above in [ChatGPT Work](https://chatgpt.com/) or [Doubao Work](https://www.doubao.com/work). In ChatGPT Work, use `@` to select a Skill available in your workspace. In Doubao Work, try importing the local Skill, or provide the guide, script, and reference images and work through the shot breakdown and image generation step by step.
+>
+> **Doubao image generation · Seedream 5.5.** Look for the model under Image Generation in Doubao or Skills in Doubao Work, where available. Approve the shot list and reference images first, then generate the boards or fill asset gaps by group. Check characters, camera angles, and props panel by panel. [Official announcement (Chinese)](https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5?view_from=content_recommend)
 
 **[Windows x64 EXE][win-exe] · [Mac DMG for Apple silicon][mac-arm] · [Mac DMG for Intel][mac-intel]**
 
