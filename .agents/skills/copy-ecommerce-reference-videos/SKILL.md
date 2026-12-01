@@ -1,6 +1,6 @@
 ---
 name: copy-ecommerce-reference-videos
-description: Copy ecommerce advertisements, product demonstrations, social-commerce clips, and other commercial reference videos into detailed source-faithful shot breakdowns, high-definition color 9:16 composite storyboard groups, redesigned one-person-per-sheet character turnarounds, product-gated asset plans, Chinese-field production notes, and validated delivery packages. Use when the user asks to 复制电商视频, 复刻带货视频, 按参考广告做故事板, 拆解产品短视频, 保留原视频对白与表演, 生成电商视频资产, or continue the established ecommerce reference-video copying workflow.
+description: Copy ecommerce advertisements, product demonstrations, social-commerce clips, and other commercial reference videos into detailed source-faithful shot breakdowns, high-definition color storyboard groups in the user-selected 9:16 or 16:9 format, redesigned one-person-per-sheet character turnarounds, product-gated asset plans, Chinese-field production notes, and validated delivery packages. Use when the user asks to 复制电商视频, 复刻带货视频, 按参考广告做故事板, 拆解产品短视频, 保留原视频对白与表演, 生成电商视频资产, or continue the established ecommerce reference-video copying workflow.
 ---
 
 # Copy Ecommerce Reference Videos
@@ -12,18 +12,30 @@ Turn an ecommerce reference video into independently usable storyboard groups an
 Follow this order. Do not skip directly from script to image generation.
 
 1. Inspect the script or reference video, existing references, prior groups, and user corrections.
-2. Run the product-asset gate below. If a featured or advertised product appears and the user has not supplied its asset images, stop the turn and ask for them before doing any further production work.
+2. Run the project intake below. Confirm the target aspect ratio and, for featured products, the exact product name and usable images before breaking down shots or producing assets.
 3. Rewrite the material as a detailed shot list. Use flexible suffixes such as `01A`, `01B`, `01C`; never force exactly four shots. When copying a reference video, preserve the original spoken language and wording, exaggerated facial expressions, their intended meaning, and the speaking emotion or delivery of each line.
 4. Lock scenes, screen direction, character positions, costume and damage states, lighting, and reusable props.
 5. Divide the shots into video-model storyboard groups according to capacity and dramatic continuity.
 6. Audit assets only after the detailed shot list is stable.
 7. Reuse supplied assets; create only missing assets that are recurring or continuity-critical.
 8. Generate or assemble each group’s single composite storyboard sheet, individual character sheets, prop sheet, and scene sheets.
-9. Write the authoritative per-group TXT shot specification.
+9. Write two files per group using the package template: the authoritative shot specification and an independent SD2_prompt.txt with each actual image pre-bound in upload order.
 10. Add exact labels and panel IDs deterministically after image generation when needed.
 11. Validate the output, inspect representative images, then package the groups.
 
 Read [workflow-standard.md](references/workflow-standard.md) before designing shots or images. Read [package-template.md](references/package-template.md) before creating folders, filenames, or TXT files.
+
+## 开工弹窗
+
+首次读取参考视频时，在详细拆镜、生成或打包前核对以下内容。使用当前环境提供的交互式提问弹窗一次收齐缺项：
+
+- **成片比例**。让用户选择「9:16 竖屏」或「16:9 横屏」。按成片用途使用已明确的选择；参考片的原始比例不能代替用户选择。
+- **产品名称**。请用户填写自己的产品全名；有多个版本时确认本次使用的规格或型号。
+- **产品图片**。请用户上传本品清晰的正面、侧面和背面实拍或批准原图。现有图读不清包装文字或 Logo 时，补可读的标签近照。镜头涉及手持、开封、平铺等状态时，索要相应参考。
+
+已经在本次任务明确提供的资料直接采用。用户变更目标比例或产品时，只确认变更项。弹窗不能收图片时，在卡片中请用户在同一对话上传并等到实际收到图片。当前客户端没有弹窗时，发一条消息集中确认缺项并等用户回复。未确认比例，或有产品但缺名称、图片或必要视角时，停在收资料这一步。明确无产品的段落可记录为无；产品是否出现不清楚时先确认。
+
+将确认的比例用于成片构图、每格画面和整张故事板。人物、产品、场景和道具参考图统一使用 16:9。
 
 ## Grouping Rules
 
@@ -38,9 +50,8 @@ Read [workflow-standard.md](references/workflow-standard.md) before designing sh
 
 ## Image Rules
 
-- One storyboard group equals exactly one composite storyboard image. Combine every panel in that group into a single vertical `9:16` storyboard sheet in chronological reading order.
-- Never export one image per panel or one separate 9:16 image for each shot. For example, four shots must produce one 9:16 sheet containing four labeled panels, not four independent images.
-- Design the source video and the composite storyboard sheet for a vertical `9:16` frame. The sheet must be at least `1080×1920`; every panel must clearly communicate a shot composed for the eventual 9:16 video.
+- Combine all panels of each group into one composite storyboard sheet in chronological reading order, with one panel per shot.
+- Use the confirmed aspect ratio for both the sheet and every panel. For 9:16 use at least 1080×1920 pixels. For 16:9 use at least 1920×1080 pixels. Reframe shots to suit the chosen aspect ratio while preserving the reference action and important product details.
 - Give every panel a clear border and exact panel ID matching the TXT. Keep the sequence readable from top to bottom and left to right. If the full group cannot stay readable on one sheet, reduce the group size and create a new group.
 - Produce storyboard panels as high-definition full-color realistic painted frames. Do not use line art, monochrome sketches, grayscale boards, rough animatics, or unfinished concept rendering.
 - Use clean cinematic color, controlled detail, smooth tonal transitions, readable large shapes, and stable lighting. Avoid heavy texture, film grain, tiny unreadable action, noisy brushwork, or decorative layouts.
@@ -71,11 +82,8 @@ Report the audit before generating missing assets when the user has not already 
 
 Treat a prominently featured, demonstrated, sold, replaced, branded, or plot-relevant commercial item as a product, not an ordinary prop.
 
-- At the first inspection pass, check whether the script or reference video contains a product.
-- If a product appears, verify that the user has supplied usable product asset images in the current project. Do not infer the product’s exact shape, color, branding, packaging, front/back construction, or held state from low-detail video frames.
-- If product assets are missing, immediately stop the current turn. Ask the user to provide the product asset images, preferably front, back, side or three-quarter views, packaging, and any required held or flat-lay state. Do not continue shot design, character generation, scene generation, storyboards, or packaging in that turn.
-- If the supplied images do not show a product feature required by the reference action, stop again and request the missing view instead of inventing it.
-- Resume only after the required product images are available. Reuse their exact product identity throughout all storyboards and product shots.
+- Confirm the exact product name and inspect the user-supplied product photos during project intake. If a required view or printable detail is missing or unreadable, use the intake procedure to request a clear source image before production.
+- Match the product name, dimensions, material, color, construction, branding, and packaging to the approved source. Use its supplied front, side and back views and required states throughout the storyboard. Check visible product and packaging text against the approved photos or copy.
 
 ## Reference-Video Fidelity
 
@@ -88,17 +96,20 @@ When the task is to copy or reproduce a reference video, treat the source as aut
 - Change only the elements the user explicitly requested to replace, such as character names, faces, a featured product, or specified branding. When a replacement name occurs inside dialogue, replace only that name and preserve the rest of the sentence and its original language.
 - If a word cannot be heard reliably, write `[听辨不清]` or ask the user instead of inventing or translating it.
 
-## TXT Is Authoritative
+## Production TXT and SD2 Prompt
 
-Include a TXT file in every group. For every panel record: panel ID, time range, shot size, camera angle, camera movement, action and visual composition, character positions, performance/emotion, source-language dialogue, sound, continuity notes, and video-model constraints. When working from a reference video, the `表演/情绪` field must state any exaggerated expression, what it communicates, and how the line is delivered. Add a `人物资产核对` section naming every named character, action-bearing NPC/crowd archetype, creature group, and enemy unit visible in the group. If the storyboard image conflicts with the TXT, correct the image or clearly treat the TXT as the source of truth.
+Include one authoritative production TXT and one model-facing SD2_prompt.txt in every group. For every panel record: panel ID, time range, shot size, camera angle, camera movement, action and visual composition, character positions, performance/emotion, source-language dialogue, sound, continuity notes, and video-model constraints. When working from a reference video, the `表演/情绪` field must state any exaggerated expression, what it communicates, and how the line is delivered. Add a `人物资产核对` section naming every named character, action-bearing NPC/crowd archetype, creature group, and enemy unit visible in the group. If the storyboard image conflicts with the TXT, correct the image or clearly treat the TXT as the source of truth.
 
 Write the TXT structure and field labels in Chinese by default. Use Chinese labels such as `分组`、`覆盖段落`、`格数`、`故事板文件数`、`连续性锁定`、`分镜`、`时间码`、`景别`、`机位/角度`、`运镜`、`画面/事件`、`人物站位`、`表演/情绪`、`对白`、`声音`、`连续性`、`视频模型约束` and `人物资产核对`. `故事板文件数` must always be `1`, because every group uses one composite storyboard sheet. The `对白` value must retain the reference video’s original spoken language and wording. Do not translate it or add separate `中文对白`/`英文对白` fields unless the user explicitly requests bilingual dialogue. Do not output English production headings such as `TIME`, `SHOT SIZE`, `CAMERA ANGLE`, or `IMAGE / ACTION` unless the user explicitly requests an English production sheet.
+
+Read the confirmed ratio from project intake and record it in `画面格式` for every group. Record the exact `产品名称` next to `产品资产` in each group that shows the product.
 
 If the user says to ignore the timeline or does not provide reliable timing, keep the Chinese field `时间码` but write `待剪辑` or `未指定`; never invent exact timestamps. If timing is supplied or derived from an approved edit, retain it precisely.
 
 ## Delivery Contract
 
-- Give every storyboard group its own folder. Include exactly one 9:16 color composite storyboard sheet containing all panels in that group, one separate four-view sheet per character, one prop sheet, one sheet per distinct scene, one separate combined 16:9 product asset sheet when a product appears, and one authoritative TXT shot specification. The product sheet must be a real image file separate from the prop sheet and storyboard, combining the user-supplied product references into one image. A group folder is incomplete if any required asset category is missing without an explicit `无` statement in the TXT.
+- Give every storyboard group its own folder. Include exactly one color composite storyboard sheet in the confirmed aspect ratio containing all panels in that group, one separate four-view sheet per character, one prop sheet, one sheet per distinct scene, one separate combined 16:9 product asset sheet when a product appears, and one authoritative TXT shot specification. The product sheet must be a real image file separate from the prop sheet and storyboard, combining the user-supplied product references into one image. A group folder is incomplete if any required asset category is missing without an explicit `无` statement in the TXT.
+- List the actual group images in SD2_prompt.txt in upload order, starting with the storyboard as @图1. After the user uploads the images in that order, they can paste the complete prompt in clients that recognize numbered image references. Follow the fixed per-shot fields in the package template.
 - Duplicate shared references into each group that needs them so every folder works independently.
 - When delivering multiple storyboard groups, place all complete group folders under one parent delivery directory and provide one validated ZIP containing them all.
 - Keep internal folder and filenames short and extraction-safe. Prefer ASCII ordering prefixes and avoid control characters, trailing spaces, path traversal, or temporary suffixes.
@@ -112,7 +123,7 @@ Run:
 
 ```bash
 python3 scripts/validate_storyboard_package.py /absolute/path/to/delivery \
-  --zip /absolute/path/to/delivery.zip
+  --zip /absolute/path/to/delivery.zip --require-sd2
 ```
 
 Fix every reported error before delivery. Also visually inspect every storyboard sheet and every character sheet; automated checks cannot verify identities, staging, panel clarity, the required front/side/back/straight-on close-up views, facial redesign, scene-count accuracy, or accidental cross-contamination. Confirm that every TXT panel appears inside the group’s one composite storyboard image and that no panel was exported as a separate storyboard file. Manually confirm that the number of scene sheets equals the number of distinct scenes in the group.

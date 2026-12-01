@@ -1,21 +1,25 @@
 # 电商信息流复刻教程 | E-commerce Feed Ad Recreation Guide
 
-[简体中文](#简体中文) · [English](#english) · [Skill](SKILL.md)
+[简体中文](#简体中文) · [English](#english) · [Skill](SKILL.md) · [交付与提示词模板](references/package-template.md)
 
 ## 简体中文
 
-把一条竖版电商信息流视频作为拍法参考，沿用它的镜头节奏和产品展示方式，把片中的商品换成你自己的产品。
+把一条电商信息流视频作为拍法参考，保留它的镜头节奏和产品展示方式，把片中的商品换成你自己的产品。
 
-1. **上传参考视频和产品资料。** 在支持视频附件的 ChatGPT 会话里上传原始 MP4，已有从 Sora 导出的成片也可以直接上传。同时给出自己的产品全名、规格和正面、侧面、背面实拍图，附清楚的包装文字或标签特写。视频读不全时，补带时间码的关键帧和字幕。 [ChatGPT 视频上传说明](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)
-2. **拆镜并替换产品。** 让 Skill 按原片顺序分析每个镜头，标出旧产品在哪些镜头、画面文字或对白中出现。把新产品的三视图和必要的包装、手持等状态整理成一张独立的 **16:9 产品资产图**。逐字核对品名、Logo、规格和包装正反面文字，关键视角或字样看不清时补拍原图。
-3. **补剩余资产。** 产品确认后，按实际入画内容补人物、场景和道具。保留参考片的动作顺序、表演和对白原语言，按指定范围替换产品与品牌信息。
-4. **分组出板，最后合看。** 每组不跨场景、最长 15 秒，按格数规则把所有镜头合成**一张 9:16 彩色故事板**。单场景短片符合时长和格数时，一张板即可。分好组后依次制作，最后一起看整张故事板和产品资产图，重点确认镜头齐全、商品一致、包装文字准确。完整制作包按需加分镜 TXT 和分组资产。
+1. **发参考视频，确认比例与产品。** 在支持视频附件的 ChatGPT 会话上传已有 MP4。开工弹窗让你选 **9:16 竖屏**或 **16:9 横屏**，并收集产品全名和清晰的正、侧、背面图。包装或 Logo 看不清时再补标签近照。已明确的资料可直接沿用。 [ChatGPT 视频上传说明](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)
+2. **拆镜并替换产品。** 按原片顺序拆镜，标出旧产品的出镜、文字和口播位置。用批准照片制作一张独立的 **16:9 产品资产图**，核对图片上的品名、规格、Logo 和包装文字。再按需补人物、场景和道具。
+3. **分组出板，最后合看。** 每组只覆盖一个场景，最长 15 秒，交付一张彩色故事板。整张图、每格和成片构图用选定比例。短片符合时长与格数时一张板即可。制作完成后一起看故事板和产品图。
+4. **交付组包。** 包内有分镜制作 TXT、参考图和独立 `SD2_prompt.txt`。提示词先绑本组所有图片，再按格号写景别、机位、人物、动作、场景、原语言对白和音效。已有 Word 文案可用于提取批准的卖点、口播和可见文字，SEO 和发布计划记在生产说明里。
+
+解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。
 
 ## English
 
-Use a vertical e-commerce feed ad as a reference for pacing and product shots. Replace the featured item with your own product.
+Use an e-commerce feed ad as a reference for pacing and product shots. Replace the featured item with your own.
 
-1. **Upload the reference video and product materials.** Attach the original MP4 in a ChatGPT session that supports video attachments. Previously exported Sora videos can be used as references. Provide your exact product name, variant, and front, side, and back photos, including readable packaging or label close-ups. If analysis misses part of the video, add timecoded keyframes and subtitles. [ChatGPT video upload guidance](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)
-2. **Break down the shots and replace the product.** Ask the skill to review each shot in order and mark where the old product appears on screen, in text, or in dialogue. Combine the three views and any required packaging or in-hand views into **one standalone 16:9 product reference sheet**. Check the exact product name, logo, variant, and front and back label text. Supply clearer originals for any essential view or text that cannot be verified.
-3. **Fill the remaining asset gaps.** Once the product is confirmed, fill the character, location, and prop gaps for what appears in the shots. Keep the original action order, performances, and dialogue language. Replace product and brand information within the requested scope.
-4. **Group the shots and review the finished sheet.** Keep each group within one scene and 15 seconds. Combine all its shots into **one 9:16 color storyboard** within the skill's panel limits. A single-scene clip that fits both limits needs one board. Produce the groups in order, then review the full board and product sheet together for shot coverage, product consistency, and accurate label text. For a full package, include the shot TXT and group assets.
+1. **Upload the reference and confirm format and product.** Attach an existing MP4 in a ChatGPT session that supports video uploads. The intake dialog asks for **9:16 portrait** or **16:9 landscape**, the exact product name, and clear front, side, and back photos. Add a close-up if the label or logo is unreadable. Confirmed details carry through. [ChatGPT video upload guidance](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)
+2. **Break down the shots and replace the product.** Mark where the old product appears visually, in text, or in dialogue. Make one standalone **16:9 product reference sheet** from approved photos and check the product name, variant, logo, and packaging text. Fill the character, location, and prop gaps.
+3. **Build the groups and review the finished boards.** Each group covers one scene and up to 15 seconds, with one color storyboard. Apply the chosen aspect ratio to the page, each panel, and the video composition. A short clip that fits the duration and panel limits needs a single board. Review the completed board and product sheet together.
+4. **Use the group package.** It contains the production TXT, reference images, and a separate `SD2_prompt.txt`. The prompt binds the images first, then gives framing, camera, characters, action, location, original-language dialogue, and sound in panel order. A supplied Word brief can provide approved selling points, voice lines, and on-screen copy. Keep SEO and publishing notes in the production record.
+
+Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding.

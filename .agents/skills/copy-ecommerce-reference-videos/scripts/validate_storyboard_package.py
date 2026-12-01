@@ -13,6 +13,7 @@ from PIL import Image, ImageStat
 
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+SD2_FILENAME = "SD2_prompt.txt"
 TEMPORARY_SUFFIXES = {".writing", ".tmp", ".part", ".download"}
 
 FORBIDDEN_ENGLISH_HEADINGS = re.compile(
@@ -38,12 +39,76 @@ def is_9_16(width: int, height: int, tolerance: float = 0.006) -> bool:
     return height > 0 and abs((width / height) - (9 / 16)) <= tolerance
 
 
+STORYBOARD_FORMATS = {
+    "9:16": (is_9_16, 1080, 1920),
+    "16:9": (is_16_9, 1920, 1080),
+}
+
+
+def declared_storyboard_ratio(text: str) -> str:
+    formats = re.findall(r"^画面格式[ \t]*[：:]([^\r\n]*)", text, re.MULTILINE)
+    ratios = {
+        f"{width}:{height}"
+        for format_line in formats
+        for width, height in re.findall(r"(\d+)\s*[：:]\s*(\d+)", format_line)
+    }
+    if not ratios:
+        # Older packs implied the only supported orientation, 9:16.
+        return "9:16"
+    if len(ratios) == 1 and ratios.issubset(STORYBOARD_FORMATS):
+        return ratios.pop()
+    raise ValueError("画面格式 must specify one supported ratio: 9:16 or 16:9")
+
+
 def looks_grayscale(image: Image.Image, tolerance: float = 1.5) -> bool:
     stat = ImageStat.Stat(image.convert("RGB"))
     return max(stat.mean) - min(stat.mean) <= tolerance
 
 
-def validate(root: Path) -> tuple[list[str], list[str]]:
+def field_values(text: str, name: str) -> list[str]:
+    pattern = rf"^{re.escape(name)}[ \t]*[：:]([^\r\n]*)"
+    return [value.strip() for value in re.findall(pattern, text, re.MULTILINE)]
+
+
+def validate_sd2(
+    prompt: str, source: str, images: list[Path], storyboards: list[Path], ratio: str | None
+) -> list[str]:
+    errors = []
+    header = re.split(r"^分镜编号[ \t]*[：:]", prompt, maxsplit=1, flags=re.MULTILINE)[0]
+    bindings = re.findall(r"^@图(\d+)[（(]([^）)\r\n]+)[）)]([^\r\n]*)", header, re.MULTILINE)
+    identifiers = [int(number) for number, _, _ in bindings]
+    names = [name for _, name, _ in bindings]
+    if identifiers != list(range(1, len(images) + 1)) or sorted(names) != sorted(p.name for p in images):
+        errors.append("SD2 upload list must bind every group image once with consecutive @图 numbers")
+    if not names or len(storyboards) != 1 or names[0] != storyboards[0].name:
+        errors.append("SD2 @图1 must bind the actual storyboard filename")
+    if any(not use.strip() for _, _, use in bindings):
+        errors.append("SD2 upload bindings must describe how each image is used")
+    references = {int(number) for number in re.findall(r"@图(\d+)", prompt)}
+    if references.difference(identifiers):
+        errors.append("SD2 prompt refers to an unbound image number")
+    if field_values(prompt, "分组") != field_values(source, "分组"):
+        errors.append("SD2 分组 must match the production TXT")
+    if ratio:
+        try:
+            prompt_ratio = declared_storyboard_ratio(header)
+        except ValueError:
+            prompt_ratio = None
+        if not field_values(header, "画面格式") or prompt_ratio != ratio:
+            errors.append("SD2 画面格式 must match the production TXT ratio")
+
+    shot_ids = re.findall(r"^分镜[ \t：:]+([^\r\n]+)", source, re.MULTILINE)
+    prompt_ids = field_values(prompt, "分镜编号")
+    if not prompt_ids or prompt_ids != [shot.strip() for shot in shot_ids]:
+        errors.append("SD2 shot IDs and order must match the production TXT")
+    for name in ("人物数量限制", "对白"):
+        values = field_values(prompt, name)
+        if len(values) != len(prompt_ids) or not all(values) or values != field_values(source, name):
+            errors.append(f"SD2 {name} must match the production TXT for every shot")
+    return errors
+
+
+def validate(root: Path, *, require_sd2: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     if not root.is_dir():
@@ -63,9 +128,24 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
                 f"Temporary or unfinished file must not be packaged: {path.relative_to(root)}"
             )
 
+    delivery_ratios: set[str] = set()
     for group in groups:
         images = sorted(path for path in group.iterdir() if path.suffix.lower() in IMAGE_EXTENSIONS)
-        txt_files = sorted(group.glob("*.txt"))
+        texts = {
+            path: path.read_text(encoding="utf-8-sig", errors="replace")
+            for path in sorted(group.glob("*.txt"))
+            if path.name != SD2_FILENAME
+        }
+        group_ratios: set[str] = set()
+        for path, content in texts.items():
+            try:
+                group_ratios.add(declared_storyboard_ratio(content))
+            except ValueError as exc:
+                errors.append(f"{group.name}/{path.name}: {exc}")
+        if len(group_ratios) > 1:
+            errors.append(f"{group.name}: group TXT files disagree on the storyboard ratio")
+        delivery_ratios.update(group_ratios)
+        ratio = next(iter(group_ratios)) if len(group_ratios) == 1 else None
         storyboards = [path for path in images if "storyboard" in path.name.lower()]
         characters = [path for path in images if "character" in path.name.lower() or "kyle" in path.name.lower()]
         products = [path for path in images if "product" in path.name.lower()]
@@ -75,29 +155,52 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
         elif len(storyboards) != 1:
             errors.append(
                 f"{group.name}: found {len(storyboards)} storyboard images; "
-                "all panels must be combined into exactly one 9:16 storyboard sheet"
+                "all panels must be combined into exactly one storyboard sheet"
             )
         elif "sheet" not in storyboards[0].name.lower():
             errors.append(
                 f"{group.name}/{storyboards[0].name}: composite storyboard filename "
                 "must include 'sheet'"
             )
-        if not txt_files:
+        if not texts:
             errors.append(f"{group.name}: per-group TXT is missing")
+
+        prompt_path = group / SD2_FILENAME
+        if prompt_path.is_file():
+            if len(texts) != 1:
+                errors.append(f"{group.name}: SD2 requires one authoritative production TXT")
+            else:
+                prompt = prompt_path.read_text(encoding="utf-8-sig", errors="replace")
+                source = next(iter(texts.values()))
+                errors.extend(
+                    f"{group.name}/{SD2_FILENAME}: {error}"
+                    for error in validate_sd2(prompt, source, images, storyboards, ratio)
+                )
+        elif require_sd2 or any(field_values(text, "SD2提示词") for text in texts.values()):
+            errors.append(f"{group.name}: {SD2_FILENAME} is missing")
 
         for path in images:
             try:
                 with Image.open(path) as image:
                     width, height = image.size
                     if path in storyboards:
-                        if not is_9_16(width, height):
-                            errors.append(
-                                f"{group.name}/{path.name}: {width}x{height} is not 9:16"
-                            )
-                        if width < 1080 or height < 1920:
-                            errors.append(
-                                f"{group.name}/{path.name}: storyboard must be at least 1080x1920"
-                            )
+                        if ratio:
+                            matches_ratio, min_width, min_height = STORYBOARD_FORMATS[ratio]
+                            if not matches_ratio(width, height):
+                                errors.append(
+                                    f"{group.name}/{path.name}: {width}x{height} is not {ratio}"
+                                )
+                            if width < min_width or height < min_height:
+                                errors.append(
+                                    f"{group.name}/{path.name}: {ratio} storyboard must be "
+                                    f"at least {min_width}x{min_height}"
+                                )
+                            ratio_suffix = re.search(r"_(\d+)x(\d+)$", path.stem, re.IGNORECASE)
+                            if ratio_suffix and ":".join(ratio_suffix.groups()) != ratio:
+                                errors.append(
+                                    f"{group.name}/{path.name}: filename ratio does not "
+                                    f"match TXT 画面格式 {ratio}"
+                                )
                         if looks_grayscale(image):
                             errors.append(
                                 f"{group.name}/{path.name}: storyboard must be full color"
@@ -130,8 +233,7 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
                 f"{group.name}/{path.name}: use one separate turnaround image per character"
             )
 
-        for path in txt_files:
-            content = path.read_text(encoding="utf-8-sig", errors="replace")
+        for path, content in texts.items():
             english_heading = FORBIDDEN_ENGLISH_HEADINGS.search(content)
             if english_heading:
                 errors.append(
@@ -207,6 +309,8 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
                     errors.append(
                         f"{group.name}: TXT declares 产品资产：无 but product image files are present"
                     )
+    if len(delivery_ratios) > 1:
+        errors.append("All groups in one delivery must use the same storyboard ratio")
     return errors, warnings
 
 
@@ -236,9 +340,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("delivery", type=Path, help="Top-level delivery directory")
     parser.add_argument("--zip", dest="zip_path", type=Path, help="Optional ZIP to test")
+    parser.add_argument("--require-sd2", action="store_true", help="Require an SD2 prompt in every group")
     args = parser.parse_args()
 
-    errors, warnings = validate(args.delivery.resolve())
+    errors, warnings = validate(args.delivery.resolve(), require_sd2=args.require_sd2)
     if args.zip_path:
         errors.extend(validate_zip(args.zip_path.resolve()))
     for warning in warnings:

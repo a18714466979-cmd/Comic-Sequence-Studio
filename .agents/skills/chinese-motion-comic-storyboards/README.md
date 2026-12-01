@@ -41,6 +41,10 @@
 大纲或剧本：
 ```
 
+### 组包交付后直接使用
+
+解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。
+
 ### 一键制作
 
 **每次只提交预计成片时长不超过 90 秒的剧本。** 超过就按完整情节段拆批，逐批保留前一段的末镜状态。90 秒用于控制单次任务范围，具体分组仍按戏剧节拍、对白负荷和画面承接决定。对白密集、动作复杂或场景多时，拆成更短的批次。每个镜头要有明确的叙事或表演价值，避免重复拆同一动作。
@@ -96,6 +100,10 @@ Approved leads:
 Existing references or previous-group handoff:
 Outline or script:
 ```
+
+### Use the delivered group directly
+
+Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding.
 
 ### One-pass workflow
 
