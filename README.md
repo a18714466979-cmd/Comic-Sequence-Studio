@@ -3,6 +3,10 @@
 面向 **字节跳动 Seedance 2.0** 的 Windows / macOS 漫剧工具台。把一集定稿带进来，拆成分镜和故事板组，复用角色、场景和道具，最后交付每组的参考图与视频提示词。已有分镜、图片或交付 ZIP 时，可以直接从对应工序开始。
 
 > **持续更新中**　部分功能和操作方式会随版本调整。请按成片对白语言选择 [中文漫剧 Skill][zh-storyboard-guide] 或 [英文漫剧 Skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
+>
+> **桌面版 · API 接入**　AI 拆镜、图片审核和生图功能需要在「API 接入」中配置对应的模型服务。
+>
+> **直接在对话里制作**　按上方的中文或英文 Skill 指南，打开 [ChatGPT Work](https://chatgpt.com/) 或 [豆包工作](https://www.doubao.com/work)。在 ChatGPT Work 输入 `@` 选择已加载的 Skill。在豆包工作可尝试导入本地 Skill，也可把指南、剧本和参考图发到任务里，分步完成分镜和生图。
 
 **[Windows x64 EXE][win-exe] · [Mac Apple 芯片 DMG][mac-arm] · [Mac Intel DMG][mac-intel]**
 
@@ -66,6 +70,10 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.
 
 > **In active development.** Features and workflows may change between releases. Choose the [Chinese motion comic Skill][zh-storyboard-guide] or the [English motion comic Skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
+>
+> **Desktop app · API setup.** Configure the model services under **API Connections** for AI shot breakdown, image review, and image generation.
+>
+> **Work in a chat.** Follow the Chinese or English Skill guide above in [ChatGPT Work](https://chatgpt.com/) or [Doubao Work](https://www.doubao.com/work). In ChatGPT Work, use `@` to select a Skill available in your workspace. In Doubao Work, try importing the local Skill, or provide the guide, script, and reference images and work through the shot breakdown and image generation step by step.
 
 **[Windows x64 EXE][win-exe] · [Mac DMG for Apple silicon][mac-arm] · [Mac DMG for Intel][mac-intel]**
 
