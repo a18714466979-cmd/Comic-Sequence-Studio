@@ -4,7 +4,7 @@
 
 ## 简体中文
 
-这个 Skill 适合把中文漫剧的大纲或剧本变成可审核的分镜、16:9 线稿故事板和 Seedance 2.0 制作参考。教程提供两种用法。分步制作适合边做边审。一键制作适合剧情和人物设定已经明确的短段落。
+这个 Skill 适合把中文漫剧的大纲或剧本变成可审核的分镜、16:9 线稿故事板和字节跳动 Seedance 2.0 制作参考。教程提供两种用法。分步制作适合边做边审。一键制作适合剧情和人物设定已经明确的短段落。
 
 ### 在哪里用
 
@@ -28,7 +28,7 @@
 | 2. 查缺并补齐关键参考 | 分镜稳定后，按人物、场景、道具盘点资产。优先打开并复用已批准且匹配的参考图，只补本组制作所需的缺项。 | 清楚看到哪些直接用、哪些要补。已定角色或场景缺正式参考时，先找回或补交批准原图。 |
 | 3. 单独出故事板 | 用分镜和关键参考图，按组出 16:9 黑白线稿故事板，每格也保持 16:9。需要表现运动方向时加彩色辅助线。 | 故事板单独成图，按镜号顺序阅读。 |
 | 4. 审核故事板 | 打开实图逐格及跨组看人物身份、景别、站位、动作、视线和对白对应。返修有问题的格，再复查相邻镜。 | 看过实图的故事板和需要返修的位置。 |
-| 5. 补齐交付资产 | 根据已审故事板的实际机位补彩色场景净板，再按需补人物视角、道具和局部。需要完整制作包时，再整理逐镜说明、SD2 提示词和分组 ZIP。 | 与成板对应的剩余参考图，或经过检查的完整组包。 |
+| 5. 补齐交付资产 | 根据已审故事板的实际机位补彩色场景净板，再按需补人物视角、道具和局部。需要完整制作包时，再整理逐镜说明、Seedance 2.0 提示词和分组 ZIP。 | 与成板对应的剩余参考图，或经过检查的完整组包。 |
 
 分步开工时，选中 Skill 后可直接发这段。
 
@@ -41,7 +41,7 @@
 大纲或剧本：
 ```
 
-### 组包交付后直接使用
+### 在 Seedance 2.0 中使用组包
 
 解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。
 
@@ -64,7 +64,7 @@
 
 ## English
 
-Use this skill to turn an outline or script for a Chinese-language motion comic into a shot list, 16:9 line-art storyboards, and production references for Seedance 2.0. Choose the step-by-step workflow for reviews between stages. Use the one-pass workflow for a short sequence with an established story and cast.
+Use this skill to turn an outline or script for a Chinese-language motion comic into a shot list, 16:9 line-art storyboards, and production references for ByteDance Seedance 2.0. Choose the step-by-step workflow for reviews between stages. Use the one-pass workflow for a short sequence with an established story and cast.
 
 ### Where to use it
 
@@ -88,7 +88,7 @@ Provide the title, episode outline or script, approved leads, and existing refer
 | 2. Check and fill essential reference gaps | Once the shot list is stable, review character, location, and prop references. Open and reuse matching approved images, and fill gaps required for the current group. | A list of references to reuse or add. For an established character or location with a missing approved reference, recover or supply that reference first. |
 | 3. Generate separate storyboard pages | Generate 16:9 black-and-white line-art pages by group from the shot list and references. Keep each panel 16:9 and use colored motion marks when needed. | Separate storyboard images with panels in shot order. |
 | 4. Review the storyboards | Open the images to check identities, framing, positions, actions, eyelines, and dialogue within and between groups. After a panel repair, recheck adjacent shots. | Reviewed storyboard pages and a list of any panels that need repair. |
-| 5. Complete production assets | Use the reviewed camera views to produce the remaining clean color scene plates, character views, and props as needed. For a full package, add shot notes, SD2 prompts, and a group ZIP. | Remaining references matched to the boards, or a validated production package. |
+| 5. Complete production assets | Use the reviewed camera views to produce the remaining clean color scene plates, character views, and props as needed. For a full package, add shot notes, Seedance 2.0 prompts, and a group ZIP. | Remaining references matched to the boards, or a validated production package. |
 
 Select the skill, then use this prompt for the first step.
 
@@ -101,7 +101,7 @@ Existing references or previous-group handoff:
 Outline or script:
 ```
 
-### Use the delivered group directly
+### Use the group package in Seedance 2.0
 
 Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding.
 
