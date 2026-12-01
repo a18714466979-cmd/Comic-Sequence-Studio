@@ -12,6 +12,12 @@
 - **GitHub Copilot** — 在 VS Code 中打开本仓库，进入 Copilot 的 Agent 模式，提示它使用 `chinese-motion-comic-storyboards`。可用于拆分镜、盘点资产、写生图提示词和审核已有文件。需要出图时，使用当前环境已接入的生图工具，或把对应分组和参考图交给可生图的 Work 会话。[Copilot Agent Skills 说明](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 - **推荐模型** — 优先选 **GPT-6.2 Sol**，推理强度从**高**起步。对白较密、跨组连续性较复杂或一键制作时，有**极高**选项可优先试用。模型和强度选项以当前账号和客户端为准。[ChatGPT Work 模型](https://learn.chatgpt.com/docs/models) · [Copilot 支持的模型](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
 
+### 减少抽卡
+
+把人物身份、服装、场景空间、机位、动作和镜头衔接的检查放到生视频之前，有问题先修故事板的对应格，再带着已确认的参考资产出片。这样可以减少因前期错误导致的重复生成，制作目标是**成片一次通过（免抽卡）**。
+
+逐格核对可以覆盖 **100% 的故事板格子**。报纸、标牌、包装等需要读清的文字，以批准原文或参考图为准，出图后逐字核对。成片的首次通过率以实际验收结果为准。
+
 ### 分步制作
 
 先准备剧名、本集大纲或剧本、已确认的主角名单和现有参考图。已有上一组时，把末镜和必要的交接状态也附上。大纲中的对白留空时，把有待确认的台词标出来，先完成现有内容的拆镜。
@@ -61,6 +67,12 @@ Use this skill to turn an outline or script for a Chinese-language motion comic 
 - **ChatGPT Work** — If the skill is available in your account, select `中文漫剧故事板制片流程` with `@`, then paste the outline or script. Do image work in a session with image generation and editing. [ChatGPT Skills documentation](https://learn.chatgpt.com/docs/build-skills)
 - **GitHub Copilot** — Open this repository in VS Code, switch Copilot to Agent mode, and ask it to use `chinese-motion-comic-storyboards`. Use it for shot breakdowns, asset inventories, image prompts, and review of available files. For images, use an image generation tool connected to your environment or take the shot group and references to a Work session with image generation. [Copilot Agent Skills documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 - **Suggested model** — Start with **GPT-6.2 Sol** at **High** reasoning effort. Try **Extra High** when available for dense dialogue, complex continuity across groups, or a one-pass run. Use the options available to your account and client. [ChatGPT Work models](https://learn.chatgpt.com/docs/models) · [Supported Copilot models](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
+
+### Reduce repeated generations
+
+Check identities, costumes, scene geometry, camera placement, actions, and shot continuity on the storyboard before generating video. Fix the affected panels and carry approved references into video generation. This can reduce retries caused by avoidable setup errors. The production goal is to **pass on the first render (zero rerolls)**.
+
+A panel-by-panel review can cover **100% of the storyboard panels**. Check readable text on newspapers, signs, or packaging against the approved copy or reference image. The first-pass rate for finished videos is determined by the review results.
 
 ### Step-by-step workflow
 
