@@ -1,0 +1,14 @@
+interface:
+  display_name: 电商复制视频专用 Skill
+  short_description: 复刻电商参考视频并生成竖屏故事板与完整产品资产包
+  default_prompt: Use $copy-ecommerce-reference-videos to faithfully copy this ecommerce
+    reference video into 9:16 color storyboard groups and complete asset packages.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

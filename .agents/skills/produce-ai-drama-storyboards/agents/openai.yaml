@@ -1,0 +1,14 @@
+interface:
+  display_name: AI漫剧故事板制片流程 v14.10.6
+  short_description: 单张故事板逐格16比9、实底紧凑排版、人物分割线与场景分类合图
+  default_prompt: 使用 $produce-ai-drama-storyboards 按v14.10.6制作：整集补缺先建齐独立人物母版，单组再选所需参考；所有最终图片16:9实底、无多余留白；每组故事板一张且每格16:9，不同人物同图加分割线，正反打可按预算同图但不混局部，英文发声对白每组最多60词，放不下的下一整句移至下一组；相邻分镜和细拆格禁止同景别同角度，实际图跨板复核，人物以剧情表演为先；SD2
+    提示词按组号、按格硬切、@图上传清单、组级约束、固定逐镜字段写；逐镜写清具体情绪、攻击与受击因果、科幻技能的特效；保留批准风格和对白，核实连续性后交付。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
