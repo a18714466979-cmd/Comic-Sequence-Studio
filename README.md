@@ -144,8 +144,8 @@ For the original Windows ZIP, the Windows job passed all 353 automated tests, in
 [run]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46137217538
 [windows-job]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46137217538/job/140955258699
 [guide]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/codex/chinese-production/WINDOWS-TRYOUT.md
-[zh-storyboard-guide]: .agents/skills/chinese-motion-comic-storyboards/README.md
-[en-storyboard-guide]: .agents/skills/produce-ai-drama-storyboards/README.md
-[ecommerce-guide]: .agents/skills/copy-ecommerce-reference-videos/README.md
+[zh-storyboard-guide]: .agents/skills/chinese-dialogue-motion-comic-skill/README.md
+[en-storyboard-guide]: .agents/skills/english-dialogue-motion-comic-skill/README.md
+[ecommerce-guide]: .agents/skills/ecommerce-feed-video-copy-skill/README.md
 [changes]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/codex/chinese-production/CHANGELOG.md
 [source]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/tree/codex/chinese-production

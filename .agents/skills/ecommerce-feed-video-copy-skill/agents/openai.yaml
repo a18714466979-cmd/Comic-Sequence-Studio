@@ -1,7 +1,7 @@
 interface:
   display_name: 电商信息流视频复制 skill
   short_description: 复刻电商参考视频，先确认横竖比例与自家产品资料
-  default_prompt: 使用 $copy-ecommerce-reference-videos 复刻电商参考视频。开工前通过弹窗确认成片比例、产品名称与参考图片，
+  default_prompt: 使用 $ecommerce-feed-video-copy-skill 复刻电商参考视频。开工前通过弹窗确认成片比例、产品名称与参考图片，
     再按确认的 9:16 或 16:9 制作分组故事板和产品资产。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg

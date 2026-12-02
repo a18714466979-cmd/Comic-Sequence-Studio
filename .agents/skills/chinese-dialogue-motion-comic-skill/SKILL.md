@@ -1,5 +1,5 @@
 ---
-name: chinese-motion-comic-storyboards
+name: chinese-dialogue-motion-comic-skill
 description: 中文漫剧故事板制片流程 v14.8.10。用于《错位心动》等中文漫剧项目，或用户明确点名使用中文漫剧技能时。按批准剧本拆分镜、补充整集人物资产、组织单组九图参考与16:9线稿故事板、保留中文对白与文字、管理连续性并验证SD2制作交付ZIP。保留为独立的中文漫剧版本，不替代通用AI漫剧故事板制片流程。
 ---
 
