@@ -10,7 +10,7 @@
 
 ### 在哪里用
 
-- **ChatGPT Work** — 如果当前账号可用，在输入框用 `@` 选择「中文漫剧故事板制片流程」，再贴大纲或剧本。生图阶段在支持生成和编辑图片的会话里进行。[ChatGPT Skills 说明](https://learn.chatgpt.com/docs/build-skills)
+- **ChatGPT Work** — 如果当前账号可用，在输入框用 `@` 选择「中文对白漫剧 skill」，再贴大纲或剧本。生图阶段在支持生成和编辑图片的会话里进行。[ChatGPT Skills 说明](https://learn.chatgpt.com/docs/build-skills)
 - **GitHub Copilot** — 在 VS Code 中打开本仓库，进入 Copilot 的 Agent 模式，提示它使用 `chinese-motion-comic-storyboards`。可用于拆分镜、盘点资产、写生图提示词和审核已有文件。需要出图时，使用当前环境已接入的生图工具，或把对应分组和参考图交给可生图的 Work 会话。[Copilot Agent Skills 说明](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 - **推荐模型** — 优先选 **GPT-6.2 Sol**，推理强度从**高**起步。对白较密、跨组连续性较复杂或一键制作时，有**极高**选项可优先试用。模型和强度选项以当前账号和客户端为准。[ChatGPT Work 模型](https://learn.chatgpt.com/docs/models) · [Copilot 支持的模型](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
 
@@ -83,7 +83,7 @@ Use this skill to turn an outline or script for a Chinese-language motion comic 
 
 ### Where to use it
 
-- **ChatGPT Work** — If the skill is available in your account, select `中文漫剧故事板制片流程` with `@`, then paste the outline or script. Do image work in a session with image generation and editing. [ChatGPT Skills documentation](https://learn.chatgpt.com/docs/build-skills)
+- **ChatGPT Work** — If the skill is available in your account, select `中文对白漫剧 skill` with `@`, then paste the outline or script. Do image work in a session with image generation and editing. [ChatGPT Skills documentation](https://learn.chatgpt.com/docs/build-skills)
 - **GitHub Copilot** — Open this repository in VS Code, switch Copilot to Agent mode, and ask it to use `chinese-motion-comic-storyboards`. Use it for shot breakdowns, asset inventories, image prompts, and review of available files. For images, use an image generation tool connected to your environment or take the shot group and references to a Work session with image generation. [Copilot Agent Skills documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 - **Suggested model** — Start with **GPT-6.2 Sol** at **High** reasoning effort. Try **Extra High** when available for dense dialogue, complex continuity across groups, or a one-pass run. Use the options available to your account and client. [ChatGPT Work models](https://learn.chatgpt.com/docs/models) · [Supported Copilot models](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
 
