@@ -2,7 +2,7 @@
 
 面向 **字节跳动 Seedance 2.0** 的 Windows / macOS 漫剧工具台。把一集定稿带进来，拆成分镜和故事板组，复用角色、场景和道具，最后交付每组的参考图与视频提示词。已有分镜、图片或交付 ZIP 时，可以直接从对应工序开始。
 
-> **持续更新中**　部分功能和操作方式会随版本调整。请按成片对白语言选择 [中文漫剧 Skill][zh-storyboard-guide] 或 [英文漫剧 Skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
+> **持续更新中**　部分功能和操作方式会随版本调整。请按成片对白语言选择 [中文对白漫剧 skill][zh-storyboard-guide] 或 [英文对白漫剧 skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
 >
 > **桌面版 · API 接入**　AI 拆镜、图片审核和生图功能需要在「API 接入」中配置对应的模型服务。
 >
@@ -12,7 +12,30 @@
 
 **[Windows x64 EXE][win-exe] · [Mac Apple 芯片 DMG][mac-arm] · [Mac Intel DMG][mac-intel]**
 
-[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [电商信息流复刻教程][ecommerce-guide] · [更新日志][changes] · [漫剧工具台源码][source] · [English](#english)
+[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [电商信息流视频复制 skill 教程][ecommerce-guide] · [更新日志][changes] · [漫剧工具台源码][source] · [English](#english)
+
+## 三个 Skill 下载
+
+| Skill | 独立下载包 | 使用说明 |
+| --- | --- | --- |
+| 中文对白漫剧 skill | [下载中文对白漫剧 skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) | [中文对白版说明][zh-storyboard-guide] |
+| 英文对白漫剧 skill | [下载英文对白漫剧 skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) | [英文对白版说明][en-storyboard-guide] |
+| 电商信息流视频复制 skill | [下载电商信息流视频复制 skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) | [电商视频复制说明][ecommerce-guide] |
+
+每个 ZIP 包含独立的 Skill 文件夹、`SKILL.md` 和该流程所需的参考资料及脚本。下载后解压，按所用客户端的 Skill 导入方式使用；客户端功能以实际提供的入口为准。
+
+### 中英文对白版怎样选择（Seedance 2.0）
+
+按成片的**实际对白语言**选择。下表是每次视频生成组的分镜规划；15 秒视频可用它作为起点，但现行 Skill 不把每组固定为 15 秒，字数或词数上限也不保证一定能在 15 秒内说完。应按实际语速、停顿、动作和人物反应留足时间，必要时提前拆组。
+
+| 规划项 | 中文对白漫剧 skill | 英文对白漫剧 skill |
+| --- | --- | --- |
+| 每组实际发声上限 | 100 字（含 100）；对白、旁白、画外声和内心 OS 均计入 | 60 个英文词（含 60）；对白、旁白、画外声和无线电均计入 |
+| 1–2 句短对白 | 常规组 8 镜 | 常规组 8 镜 |
+| 3 句及以上，或长对白／表演型对白 | 常规组 6 镜 | 常规组 6 镜 |
+| 无对白 | 常规组 9–10 镜 | 纯打斗 9–12 镜；其他无对白内容 9–10 镜 |
+
+按批准台词和具体表演安排分组，不为凑满镜数增加无效镜头。超出发声上限时中文按自然语义切分；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。整集尾组等例外以各 Skill 的详细规则为准。
 
 ## 第一次打开
 
@@ -69,9 +92,18 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 
 ## English
 
+### Download the skills
+
+- [Chinese-dialogue motion comic skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) · [Guide][zh-storyboard-guide]
+- [English-dialogue motion comic skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) · [Guide][en-storyboard-guide]
+- [E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
+
+For Seedance 2.0, both dialogue workflows normally use 8 shots for one or two short lines and 6 for three or more lines or long/performance dialogue. The Chinese workflow allows 9–10 silent shots and up to 100 spoken characters per group; the English workflow allows 9–12 shots for silent fights (9–10 for other silent material) and up to 60 spoken English words per group. These group limits do not guarantee the material fits in 15 seconds. Allow for delivery, pauses and action, and split earlier when needed. The skills do not impose a fixed group duration.
+
+
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.
 
-> **In active development.** Features and workflows may change between releases. Choose the [Chinese motion comic Skill][zh-storyboard-guide] or the [English motion comic Skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
+> **In active development.** Features and workflows may change between releases. Choose the [Chinese-dialogue motion comic skill][zh-storyboard-guide] or the [English-dialogue motion comic skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
 >
 > **Desktop app · API setup.** Configure the model services under **API Connections** for AI shot breakdown, image review, and image generation.
 >

@@ -1,6 +1,8 @@
-# 电商信息流复刻教程 | E-commerce Feed Ad Recreation Guide
+# 电商信息流视频复制 skill | E-commerce Feed Video Copying Skill
 
 [简体中文](#简体中文) · [English](#english) · [Skill](SKILL.md) · [交付与提示词模板](references/package-template.md)
+
+[下载 电商信息流视频复制 skill ZIP](../../../downloads/ecommerce-feed-video-copy-skill.zip)
 
 ## 简体中文
 

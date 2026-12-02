@@ -1,6 +1,8 @@
-# 中文漫剧故事板制片教程 | Chinese Motion Comic Storyboard Guide
+# 中文对白漫剧 skill | Chinese-dialogue Motion Comic Skill
 
 [简体中文](#简体中文) · [English](#english) · [Skill v14.8.10](SKILL.md)
+
+[下载 中文对白漫剧 skill ZIP](../../../downloads/chinese-dialogue-motion-comic-skill.zip)
 
 ## 简体中文
 
@@ -11,6 +13,19 @@
 - **ChatGPT Work** — 如果当前账号可用，在输入框用 `@` 选择「中文漫剧故事板制片流程」，再贴大纲或剧本。生图阶段在支持生成和编辑图片的会话里进行。[ChatGPT Skills 说明](https://learn.chatgpt.com/docs/build-skills)
 - **GitHub Copilot** — 在 VS Code 中打开本仓库，进入 Copilot 的 Agent 模式，提示它使用 `chinese-motion-comic-storyboards`。可用于拆分镜、盘点资产、写生图提示词和审核已有文件。需要出图时，使用当前环境已接入的生图工具，或把对应分组和参考图交给可生图的 Work 会话。[Copilot Agent Skills 说明](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 - **推荐模型** — 优先选 **GPT-6.2 Sol**，推理强度从**高**起步。对白较密、跨组连续性较复杂或一键制作时，有**极高**选项可优先试用。模型和强度选项以当前账号和客户端为准。[ChatGPT Work 模型](https://learn.chatgpt.com/docs/models) · [Copilot 支持的模型](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
+
+### 中英文对白版怎样选择（Seedance 2.0）
+
+按成片的**实际对白语言**选择。下表是每次视频生成组的分镜规划；15 秒视频可用它作为起点，但现行 Skill 不把每组固定为 15 秒，字数或词数上限也不保证一定能在 15 秒内说完。应按实际语速、停顿、动作和人物反应留足时间，必要时提前拆组。
+
+| 规划项 | 中文对白漫剧 skill | 英文对白漫剧 skill |
+| --- | --- | --- |
+| 每组实际发声上限 | 100 字（含 100）；对白、旁白、画外声和内心 OS 均计入 | 60 个英文词（含 60）；对白、旁白、画外声和无线电均计入 |
+| 1–2 句短对白 | 常规组 8 镜 | 常规组 8 镜 |
+| 3 句及以上，或长对白／表演型对白 | 常规组 6 镜 | 常规组 6 镜 |
+| 无对白 | 常规组 9–10 镜 | 纯打斗 9–12 镜；其他无对白内容 9–10 镜 |
+
+按批准台词和具体表演安排分组，不为凑满镜数增加无效镜头。超出发声上限时中文按自然语义切分；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。整集尾组等例外以各 Skill 的详细规则为准。
 
 ### 减少抽卡
 
