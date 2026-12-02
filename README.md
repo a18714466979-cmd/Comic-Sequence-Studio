@@ -26,7 +26,7 @@
 
 ### 中英文对白版怎样选择（Seedance 2.0）
 
-按成片的**实际对白语言**选择，下面是两个 Skill 的分组规则。
+按成片的**实际对白语言**选择。使用这两个 Skill 制作视频时，每组在视频生成界面必须选择 **15 秒**。下面是分组规则。
 
 | 规划项 | 中文对白漫剧 skill | 英文对白漫剧 skill |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 - [English-dialogue motion comic skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) · [Guide][en-storyboard-guide]
 - [E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
 
-For Seedance 2.0, both dialogue workflows normally use 8 shots for one or two short lines and 6 for three or more lines or long/performance dialogue. The Chinese workflow allows 9–10 silent shots and up to 100 spoken characters per group; the English workflow allows 9–12 shots for silent fights (9–10 for other silent material) and up to 60 spoken English words per group. The skills do not impose a fixed group duration.
+For Seedance 2.0, both dialogue workflows normally use 8 shots for one or two short lines and 6 for three or more lines or long/performance dialogue. The Chinese workflow allows 9–10 silent shots and up to 100 spoken characters per group; the English workflow allows 9–12 shots for silent fights (9–10 for other silent material) and up to 60 spoken English words per group. When generating video with either skill, select **15 seconds** for each group.
 
 
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.

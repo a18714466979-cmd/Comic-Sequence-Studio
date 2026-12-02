@@ -36,7 +36,7 @@ class ValidatorTests(unittest.TestCase):
     def build_text(self, count=8, dialogue='short', tail=False):
         header = {
             '分组': 'SB01', '分组状态': '整集尾组' if tail else '常规',
-            '覆盖段落': 'fixture', '视频任务时长': '待剪辑',
+            '覆盖段落': 'fixture', '视频任务时长': '15秒',
             '对白规格': {'short':'1-2句短对白','heavy':'三句以上或长对白','silent':'无对白'}[dialogue],
             '格数': str(count), '画面格式': '16:9 彩色视频',
             '本组进入状态':'等待','本组退出状态':'结束','连续性锁定':'不变',

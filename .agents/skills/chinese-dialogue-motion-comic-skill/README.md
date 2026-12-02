@@ -16,7 +16,7 @@
 
 ### 中英文对白版怎样选择（Seedance 2.0）
 
-按成片的**实际对白语言**选择，下面是两个 Skill 的分组规则。
+按成片的**实际对白语言**选择。使用这两个 Skill 制作视频时，每组在视频生成界面必须选择 **15 秒**。下面是分组规则。
 
 | 规划项 | 中文对白漫剧 skill | 英文对白漫剧 skill |
 | --- | --- | --- |
@@ -117,6 +117,8 @@ Outline or script:
 ```
 
 ### Use the group package in Seedance 2.0
+
+When generating video with this skill, select **15 seconds** for each group.
 
 Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding.
 
