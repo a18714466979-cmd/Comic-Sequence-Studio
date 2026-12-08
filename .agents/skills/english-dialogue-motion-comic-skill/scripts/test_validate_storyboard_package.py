@@ -44,7 +44,7 @@ class ValidatorTests(unittest.TestCase):
     def build_text(self, count=8, dialogue='short', tail=False):
         header = {
             '分组': 'SB01', '分组状态': '整集尾组' if tail else '常规',
-            '覆盖段落': 'fixture', '视频任务时长': '15秒',
+            '覆盖段落': 'fixture', '视频任务时长': '待剪辑',
             '对白规格': {'short':'1-2句短对白','heavy':'三句以上或长对白','silent':'无对白'}[dialogue],
             '格数': str(count), '画面格式': '16:9 彩色视频',
             '本组进入状态':'等待','本组退出状态':'结束','连续性锁定':'不变',
@@ -234,7 +234,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(self.check('\ufeff分组状态：常规\n'+text),[])
 
     def test_short_heavy_silent_and_tail_regression(self):
-        for count,dialogue,tail,boards in ((8,'short',False,[8]),(6,'heavy',False,[6]),(10,'silent',False,[6,4]),(3,'short',True,[3])):
+        for count,dialogue,tail,boards in ((8,'short',False,[8]),(6,'heavy',False,[6]),(10,'silent',False,[6,4]),(6,'short',True,[6])):
             with self.subTest(count=count,dialogue=dialogue,tail=tail):
                 self.storyboards(boards)
                 self.assertEqual(self.check(self.build_text(count,dialogue,tail)),[])
@@ -270,13 +270,17 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(any('must have only one 对白' in error for error in self.check(sd2_text=sd2)))
 
     def test_documented_capacity_split_does_not_require_tail(self):
-        self.storyboards([3])
-        base = self.build_text(3, "heavy").replace('分组状态：常规', '分组状态：对白容量拆组')
-        note = '对白容量拆组说明：75 | D002后切，下一镜切换地点且无法重排'
-        self.assertEqual(self.check(base.replace('格数：3', note + '\n格数：3')), [])
-        for bad in (base, base.replace('格数：3', note.replace('75', '60') + '\n格数：3')):
+        self.storyboards([6])
+        base = self.build_text(6, "short").replace('分组状态：常规', '分组状态：对白容量拆组')
+        note = '对白容量拆组说明：75 | D001后切，下一镜切换地点且无法重排'
+        self.assertEqual(self.check(base.replace('格数：6', note + '\n格数：6')), [])
+        for bad in (base, base.replace('格数：6', note.replace('75', '60') + '\n格数：6')):
             self.assertTrue(any('documented over-cap' in error for error in self.check(bad)))
-        silent = self.build_text(3, "silent").replace('分组状态：常规', '分组状态：对白容量拆组\n' + note)
+        self.storyboards([5])
+        small = self.build_text(5, "short").replace('分组状态：常规', '分组状态：对白容量拆组\n' + note)
+        self.assertTrue(any('at least 6' in e for e in self.check(small)))
+        self.storyboards([6])
+        silent = self.build_text(6, "silent").replace('分组状态：常规', '分组状态：对白容量拆组\n' + note)
         self.assertTrue(any('1–60 spoken English words' in error for error in self.check(silent)))
 
     def test_legacy_layout_still_enforces_dialogue_capacity(self):
@@ -399,7 +403,7 @@ class ValidatorTests(unittest.TestCase):
             with self.subTest(count=count):
                 self.storyboards([count])
                 text = self.build_text(count, 'silent', True)
-                self.assertEqual(self.check(text), [])
+                self.assertEqual(bool(self.check(text)), count < 6)
                 self.assertTrue(any('requires a concrete 尾组说明' in e for e in self.check(text.replace('尾组说明：整集在此结束，无下一批，剩余有效镜头按实际交付\n', ''))))
 
     def test_nine_images_and_scene_triplet(self):

@@ -36,7 +36,7 @@ class ValidatorTests(unittest.TestCase):
     def build_text(self, count=8, dialogue='short', tail=False):
         header = {
             '分组': 'SB01', '分组状态': '整集尾组' if tail else '常规',
-            '覆盖段落': 'fixture', '视频任务时长': '15秒',
+            '覆盖段落': 'fixture', '视频任务时长': '待剪辑',
             '对白规格': {'short':'1-2句短对白','heavy':'三句以上或长对白','silent':'无对白'}[dialogue],
             '格数': str(count), '画面格式': '16:9 彩色视频',
             '本组进入状态':'等待','本组退出状态':'结束','连续性锁定':'不变',
@@ -93,6 +93,13 @@ class ValidatorTests(unittest.TestCase):
                     continue
                 layouts.append(f'- {path.name}：{rects}')
             use_text='图格布局：\n'+'\n'.join(layouts)+'\n'+use_text
+        if '图像验收记录：' not in use_text:
+            review = []
+            for path in sorted(self.group.glob('*.png')):
+                with Image.open(path) as image:
+                    w, h = image.size
+                review.append(f'- {path.name} | {w}x{h} | 测试图的高反差轮廓和可见结构已核对')
+            use_text = '图像验收记录：\n' + '\n'.join(review) + '\n' + use_text
         if has_bom:
             use_text='\ufeff'+use_text
         self.txt.write_text(use_text, encoding='utf-8')
@@ -134,17 +141,17 @@ class ValidatorTests(unittest.TestCase):
             '江眠：“我们走，”', '江眠：“现在。”', '江眠：“现在。”'
         ]), 7)
 
-    def test_100_boundary_preserves_six_and_eight_panel_rules(self):
+    def test_80_boundary_preserves_six_and_eight_panel_rules(self):
         for classification, panels in [('heavy', 6), ('short', 8)]:
             with self.subTest(classification=classification):
                 self.storyboards([panels])
                 text = self.build_text(panels, classification)
                 # Heavy fixture has two other two-character utterances.
-                length = 96 if classification == 'heavy' else 100
+                length = 76 if classification == 'heavy' else 80
                 text = text.replace('快走。', '字' * length, 1)
                 self.assertEqual(self.check(text), [])
                 text = text.replace('字' * length, '字' * (length + 1), 1)
-                self.assertTrue(any('exceeds 100' in e for e in self.check(text)))
+                self.assertTrue(any('exceeds 80' in e for e in self.check(text)))
 
     def test_overflow_counts_continued_fragments_and_legacy_is_explicit(self):
         self.storyboards([4])
@@ -153,7 +160,7 @@ class ValidatorTests(unittest.TestCase):
                             '对白编号：D001\n对白衔接：D001=续说\n对白：角色甲：“' + '字' * 41 + '”', 1)
         text = text.replace('对白规格：1-2句短对白', '对白规格：超过100字对白')
         text = '总发声字数：101\n' + text
-        self.assertTrue(any('exceeds 100' in e for e in self.check(text)))
+        self.assertTrue(any('exceeds 80' in e for e in self.check(text)))
         self.assertEqual(self.check(text, legacy=True), [])
         self.assertTrue(any('总发声字数' in e for e in self.check(text.replace('总发声字数：101', '总发声字数：100'))))
 
@@ -164,11 +171,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(any('legacy-only' in e for e in self.check(text.replace('1-2句短对白', '超过100字对白'))))
 
     def test_episode_tail_does_not_relax_audible_ceiling(self):
-        self.storyboards([3])
-        text = self.build_text(3, 'short', tail=True).replace('快走。', '字' * 101, 1)
-        self.assertTrue(any('exceeds 100' in e for e in self.check(text)))
-        text = text.replace('字' * 101, '字' * 100)
+        self.storyboards([6])
+        text = self.build_text(6, 'short', tail=True).replace('快走。', '字' * 81, 1)
+        self.assertTrue(any('exceeds 80' in e for e in self.check(text)))
+        text = text.replace('字' * 81, '字' * 80)
         self.assertEqual(self.check(text), [])
+        self.storyboards([5])
+        self.assertTrue(any('at least 6' in e for e in self.check(self.build_text(5, 'short', True))))
 
     def test_required_missing_and_empty(self):
         for field in ('分组状态','对白编号','对白衔接'):
@@ -256,12 +265,28 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(self.check('\ufeff分组状态：常规\n'+text),[])
 
     def test_short_heavy_silent_and_tail_regression(self):
-        for count,dialogue,tail,boards in ((8,'short',False,[8]),(6,'heavy',False,[6]),(10,'silent',False,[6,4]),(3,'short',True,[3])):
+        for count,dialogue,tail,boards in ((8,'short',False,[8]),(6,'heavy',False,[6]),(10,'silent',False,[6,4]),(6,'short',True,[6])):
             with self.subTest(count=count,dialogue=dialogue,tail=tail):
                 self.storyboards(boards)
                 self.assertEqual(self.check(self.build_text(count,dialogue,tail)),[])
         self.storyboards([3])
         self.assertTrue(self.check(self.build_text(3,'short',False)))
+
+    def test_pure_fight_11_and_12_with_honest_paging(self):
+        for count in (11, 12):
+            self.storyboards([6, count - 6])
+            base = self.build_text(count, 'silent')
+            self.assertTrue(any('10-panel maximum' in e for e in self.check(base)))
+            fight = '内容类型：纯打斗\n打斗节奏依据：连续动作有独立结果且衔接紧密\n'
+            self.assertEqual(self.check(fight + base), [])
+            self.assertTrue(any('打斗节奏依据' in e for e in self.check('内容类型：纯打斗\n' + base)))
+
+    def test_image_review_checks_real_dimensions(self):
+        assets = sorted(self.group.glob('*.png'))
+        good = ''.join(f'- {path.name} | 160x90 | 可辨认有效结构与边缘\n' for path in assets)
+        self.assertEqual(self.check('图像验收记录：\n' + good + self.text), [])
+        bad = good.replace('160x90', '320x180', 1)
+        self.assertTrue(any('dimensions differ' in e for e in self.check('图像验收记录：\n' + bad + self.text)))
 
     def test_silent_nine_ten_and_tail(self):
         for count in (9, 10):
@@ -270,7 +295,8 @@ class ValidatorTests(unittest.TestCase):
         for count in (1, 6, 8):
             self.storyboards([count])
             self.assertTrue(any('requires 9–10 panels' in e for e in self.check(self.build_text(count, 'silent'))))
-            self.assertEqual(self.check(self.build_text(count, 'silent', True)), [])
+            tail_errors = self.check(self.build_text(count, 'silent', True))
+            self.assertEqual(bool(tail_errors), count < 6)
             self.assertEqual(self.check(self.build_text(count, 'silent'), legacy=True), [])
         self.storyboards([11])
         self.assertTrue(any('10-panel maximum' in e for e in self.check(self.build_text(11, 'silent'))))

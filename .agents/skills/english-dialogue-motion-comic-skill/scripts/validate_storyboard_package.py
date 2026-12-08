@@ -1201,6 +1201,8 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
             tail_status = declared_status or "常规"
             if tail_status not in {"常规", "整集尾组", "对白容量拆组"}:
                 errors.append(f"{group.name}/{path.name}: 分组状态 must be 常规, 整集尾组, or 对白容量拆组")
+            if panel_count < 6 and not allow_legacy:
+                errors.append(f"{group.name}/{path.name}: a complete storyboard group requires at least 6 panels")
             episode_tail = tail_status == "整集尾组"
             capacity_split = tail_status == "对白容量拆组"
             if capacity_split:
@@ -1234,7 +1236,7 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                         errors.append(f"{group.name}/{path.name}: pure fight requires concrete 打斗节奏依据")
                     if not (panel_count in allowed or episode_tail and 1 <= panel_count < 9):
                         band = "9–12" if pure_fight else "9–10"
-                        errors.append(f"{group.name}/{path.name}: no-dialogue requires {band} panels, or 1–8 in a documented 整集尾组")
+                        errors.append(f"{group.name}/{path.name}: no-dialogue requires {band} panels, or fewer in a documented 整集尾组 (new groups still require at least 6)")
                 elif dialogue_spec in {"1-2句短对白", "1—2句短对白", "1–2句短对白"}:
                     # Without legacy source IDs, fragments across cuts cannot be
                     # counted as distinct source lines; the warning above owns review.
@@ -1244,7 +1246,7 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                         )
                     if not (panel_count == 8 or (episode_tail or capacity_split) and 1 <= panel_count < 8):
                         errors.append(
-                            f"{group.name}/{path.name}: 1-2句短对白 requires 8 panels, or 1–7 in a documented 整集尾组/对白容量拆组"
+                            f"{group.name}/{path.name}: 1-2句短对白 requires 8 panels, or fewer in a documented 整集尾组/对白容量拆组 (new groups still require at least 6)"
                         )
                 elif dialogue_spec in {"三句以上或长对白", "3句以上或长对白"}:
                     if not spoken_parts:
@@ -1253,7 +1255,7 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                         )
                     if not (panel_count == 6 or (episode_tail or capacity_split) and 1 <= panel_count < 6):
                         errors.append(
-                            f"{group.name}/{path.name}: three-or-more/long-dialogue requires 6 panels, or 1–5 in a documented 整集尾组/对白容量拆组"
+                            f"{group.name}/{path.name}: three-or-more/long-dialogue requires 6 panels, and new groups never fall below 6"
                         )
                 else:
                     errors.append(

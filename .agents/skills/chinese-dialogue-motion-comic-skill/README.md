@@ -1,8 +1,10 @@
 # 中文对白漫剧 skill | Chinese-dialogue Motion Comic Skill
 
-[简体中文](#简体中文) · [English](#english) · [Skill v14.8.10](SKILL.md)
+[简体中文](#简体中文) · [English](#english) · [Skill v14.8.11](SKILL.md)
 
 [下载 中文对白漫剧 skill ZIP](../../../downloads/chinese-dialogue-motion-comic-skill.zip)
+
+[Seedance 2.0 更新日志 / Changelog](https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/main/CHANGELOG.md)
 
 ## 简体中文
 
@@ -16,16 +18,18 @@
 
 ### 中英文对白版怎样选择（Seedance 2.0）
 
-按成片的**实际对白语言**选择。使用这两个 Skill 制作视频时，每组在视频生成界面必须选择 **15 秒**。下面是分组规则。
+按成片的**实际对白语言**选择。使用这两个 Skill 制作视频时，每组在视频生成界面选择 **15 秒**。这是提交设置，不是剪辑时长或对白能否播完的保证。
 
 | 规划项 | 中文对白漫剧 skill | 英文对白漫剧 skill |
 | --- | --- | --- |
-| 每组实际发声上限 | 100 字（含 100）；对白、旁白、画外声和内心 OS 均计入 | 60 个英文词（含 60）；对白、旁白、画外声和无线电均计入 |
+| 每组实际发声上限 | 80 字（含 80）；对白、旁白、画外声和内心 OS 均计入 | 60 个英文词（含 60）；对白、旁白、画外声和无线电均计入 |
 | 1–2 句短对白 | 常规组 8 镜 | 常规组 8 镜 |
 | 3 句及以上，或长对白／表演型对白 | 常规组 6 镜 | 常规组 6 镜 |
-| 无对白 | 常规组 9–10 镜 | 纯打斗 9–12 镜；其他无对白内容 9–10 镜 |
+| 无对白纯打斗 | 9–12 镜 | 9–12 镜 |
+| 其他无对白 | 常规组 9–10 镜 | 常规组 9–10 镜 |
+| 完整组最低格数（含尾组） | 6 个有效格 | 6 个有效格 |
 
-按批准台词和具体表演安排分组，不为凑满镜数增加无效镜头。超出发声上限时中文按自然语义切分；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。整集尾组等例外以各 Skill 的详细规则为准。
+长对白把已批准的语音连续分配到说话镜、听者反应或交代站位的有效全景。中文超限按自然语义顺延；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。不得重说、删词、加速或用空镜凑数。
 
 ### 减少抽卡
 
@@ -58,7 +62,7 @@
 
 ### 在 Seedance 2.0 中使用组包
 
-解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。
+解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。中文版每组最多 80 个发声字；10、11、12 格默认分别分成 6＋4、6＋5、6＋6，整组格号连续。多页先传故事板，再按提示词清单上传其他参考。 多人镜头逐人写位置、状态和可见情绪；验收逐张记录实际图像尺寸和 100% 查看结果。
 
 ### 一键制作
 
@@ -118,9 +122,9 @@ Outline or script:
 
 ### Use the group package in Seedance 2.0
 
-When generating video with this skill, select **15 seconds** for each group.
+Select **15 seconds** per group in the generation interface. This is a submission setting, not a target runtime for editing or a guarantee that all dialogue will fit.
 
-Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding.
+Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding. The Chinese cap is 80 spoken characters. Groups of 10, 11 or 12 panels default to two storyboard pages: 6+4, 6+5 or 6+6. Upload both pages first, in order. In multi-person shots, specify each visible person’s position, state and visible emotion. Inspect every image at 100% and record its actual dimensions and findings.
 
 ### One-pass workflow
 

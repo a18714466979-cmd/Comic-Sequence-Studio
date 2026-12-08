@@ -384,6 +384,39 @@ def dialogue_panel_target(character_count: int, dialogue_spec: str, allow_legacy
     return None
 
 
+def image_review_errors(content: str, images: list[Path], *, legacy: bool) -> list[str]:
+    """Verify actual dimension declarations; this cannot prove effective detail."""
+    table = read_field_block(content, "图像验收记录")
+    if table is None and legacy:
+        return []
+    if not table:
+        return ["requires 图像验收记录 with one actual dimension/result row per image"]
+    errors, bound = [], []
+    by_name = {path.name: path for path in images}
+    for index, line in enumerate(table.splitlines(), 1):
+        parts = [part.strip() for part in re.sub(r"^[-*•]\s*", "", line.strip()).split("|")]
+        if len(parts) != 3 or any(not part for part in parts):
+            errors.append(f"图像验收记录 row {index} requires filename | actual WIDTHxHEIGHT | concrete inspection result")
+            continue
+        filename, dimensions, result = parts
+        bound.append(filename)
+        match = re.fullmatch(r"(\d+)\s*[xX×]\s*(\d+)", dimensions)
+        if not match:
+            errors.append(f"图像验收记录 requires actual numeric width and height: {filename}")
+        elif filename in by_name:
+            try:
+                with Image.open(by_name[filename]) as image:
+                    if image.size != (int(match.group(1)), int(match.group(2))):
+                        errors.append(f"图像验收记录 dimensions differ from actual file: {filename}")
+            except OSError as exc:
+                errors.append(f"图像验收记录 cannot inspect {filename}: {exc}")
+        if result.strip("。，；; ") in {"已核对", "合格", "通过", "高清", "4K"}:
+            errors.append(f"图像验收记录 needs a concrete inspection result: {filename}")
+    if sorted(bound) != sorted(by_name) or len(bound) != len(set(bound)):
+        errors.append("图像验收记录 must cover every actual image exactly once without extras")
+    return errors
+
+
 def normalized_quantity(value: str | None) -> list[str]:
     # Compare declared values, allowing whitespace and delimiter formatting only.
     cleaned = re.sub(r"\s+", "", value or "")
@@ -848,9 +881,9 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                     f"{group.name}/{path.name}: declared {declared_match.group(1)} panels "
                     f"but found {panel_count} panel records"
                 )
-            if panel_count > 10:
+            if panel_count > 12:
                 errors.append(
-                    f"{group.name}/{path.name}: {panel_count} panels exceed the 10-panel maximum"
+                    f"{group.name}/{path.name}: {panel_count} panels exceed the 12-panel maximum"
                 )
 
             quantity_locks = re.findall(
@@ -941,15 +974,19 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
             tail_status = declared_status or "常规"
             if tail_status not in {"常规", "整集尾组"}:
                 errors.append(f"{group.name}/{path.name}: 分组状态 must be 常规 or 整集尾组")
+            if panel_count < 6 and not allow_legacy:
+                errors.append(f"{group.name}/{path.name}: a complete storyboard group requires at least 6 panels")
             episode_tail = tail_status == "整集尾组"
             if episode_tail and group != groups[-1]:
                 errors.append(f"{group.name}/{path.name}: 整集尾组 must be the final production group")
             if episode_tail and not read_field_block(content, "尾组说明"):
                 errors.append(f"{group.name}/{path.name}: 整集尾组 requires a concrete 尾组说明")
 
+            errors.extend(f"{group.name}/{path.name}: {e}" for e in
+                          image_review_errors(content, images, legacy=allow_legacy))
             audible_count = count_audible_characters(dialogue_values)
-            if audible_count > 100 and not allow_legacy:
-                errors.append(f"{group.name}/{path.name}: 总发声字数 {audible_count} exceeds 100; 按语义顺延下一组并重算字数与格数")
+            if audible_count > 80 and not allow_legacy:
+                errors.append(f"{group.name}/{path.name}: 总发声字数 {audible_count} exceeds 80; 按语义顺延下一组并重算字数与格数")
             declared_count = inline_field(content, "总发声字数")
             if declared_count is not None:
                 match = re.fullmatch(r"(\d+)(?:字)?", declared_count.strip())
@@ -969,10 +1006,14 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                 elif dialogue_spec == "无对白":
                     if spoken_parts:
                         errors.append(f"{group.name}/{path.name}: 对白规格 says 无对白 but spoken lines are present")
-                    if panel_count > 10:
-                        errors.append(f"{group.name}/{path.name}: no-dialogue task exceeds the 10-panel maximum")
+                    pure_fight = inline_field(content, "内容类型") == "纯打斗"
+                    max_silent = 12 if pure_fight else 10
+                    if pure_fight and (inline_field(content, "打斗节奏依据") or "无") == "无":
+                        errors.append(f"{group.name}/{path.name}: pure fight requires concrete 打斗节奏依据")
+                    if panel_count > max_silent:
+                        errors.append(f"{group.name}/{path.name}: no-dialogue task exceeds the {max_silent}-panel maximum")
                     elif not allow_legacy and not episode_tail and panel_count < 9:
-                        errors.append(f"{group.name}/{path.name}: regular no-dialogue task requires 9–10 panels; merge coherent material or defer a batch remainder, never pad")
+                        errors.append(f"{group.name}/{path.name}: regular no-dialogue task requires 9–{max_silent} panels; merge coherent material or defer a batch remainder, never pad")
                 else:
                     if not spoken_parts:
                         errors.append(f"{group.name}/{path.name}: dialogue group contains no spoken line")
@@ -982,7 +1023,7 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                         errors.append(f"{group.name}/{path.name}: 超过100字对白 requires more than 100 actual audible characters")
                     target = dialogue_panel_target(audible_count, dialogue_spec, allow_legacy=allow_legacy)
                     if target is not None and not (panel_count == target or episode_tail and 1 <= panel_count < target):
-                        errors.append(f"{group.name}/{path.name}: {audible_count} audible characters with {dialogue_spec} requires {target} panels, or 1–{target-1} in a documented 整集尾组")
+                        errors.append(f"{group.name}/{path.name}: {audible_count} audible characters with {dialogue_spec} requires {target} panels, or 1–{target-1} in a documented 整集尾组 (new groups still require at least 6 panels)")
 
             named_storyboard_counts: list[int] = []
             for storyboard in storyboards:
@@ -994,19 +1035,19 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                     f"{group.name}: storyboard filenames declare {sum(named_storyboard_counts)} total panels "
                     f"but TXT contains {panel_count} panel records"
                 )
-            if panel_count == 10:
+            if 10 <= panel_count <= 12:
                 packed_board = inline_field(content, "故事板排版模式") == "九图合并"
                 if packed_board:
                     errors.extend(f"{group.name}: {e}" for e in budget_record_errors(content, "storyboard", len(images)))
-                    if len(storyboards) != 1 or named_storyboard_counts != [10]:
-                        errors.append(f"{group.name}: packed storyboard mode requires one 10panel sheet preserving all ten shots")
-                elif len(storyboards) != 2 or sorted(named_storyboard_counts) != [4, 6]:
+                    if len(storyboards) != 1 or named_storyboard_counts != [panel_count]:
+                        errors.append(f"{group.name}: packed storyboard mode requires one {panel_count}panel sheet preserving all shots")
+                elif len(storyboards) != 2 or sorted(named_storyboard_counts) != [panel_count - 6, 6]:
                     errors.append(
-                        f"{group.name}: a 10-panel task must use exactly two storyboard sheets named as 6panel + 4panel in the same folder"
+                        f"{group.name}: a {panel_count}-panel task must use exactly two storyboard sheets named as 6panel + {panel_count - 6}panel in the same folder"
                     )
             elif 1 <= panel_count < 10 and len(storyboards) != 1:
                 errors.append(
-                    f"{group.name}: a {panel_count}-panel task should use one storyboard sheet; only a 10-panel task uses 6+4"
+                    f"{group.name}: a {panel_count}-panel task should use one storyboard sheet; 10–12-panel tasks may be paginated"
                 )
 
             # Only actual visual-shot fields and the asset manifest imply HUD use.
@@ -1207,7 +1248,7 @@ def main() -> int:
     print(f"RESULT: {len(errors)} error(s), {len(warnings)} warning(s)")
     if not errors:
         print(
-            "MANUAL REVIEW STILL REQUIRED: each folder is one coherent task with video generation set to 15 seconds, grouped by dialogue and narrative continuity rather than estimated shot seconds; current-arc protagonists use approved independent/paired sheets or documented 1+1 protagonist/support sheets under ordered nine-image optimization, with at most two protagonists per pure protagonist sheet, shared ground line, consistent scale, credible relative height, and complete Chinese-labeled front/side/back coverage; supporting-character sheets are single-row horizontal lineups, not stacked grids or card mosaics; recognizable crowd identities do not reuse one face/body template and every action-bearing identity has asset coverage; shot scale and angle progression are intentional; every struck creature, person, or robot with a consequential hit has an explicit injury, fall, disablement, or death reaction; dialogue includes concrete performance and active threat/task counterlines; pursuit distance, obstacles, route choices, and tactical state escalate; blocking is plausible relative to danger, cover, exits, obstacles, and firing lines; supporting-character view coverage follows actual group and direct next-group action needs, regardless of identity count; protagonists keep complete turnarounds; every exactly-three-unit composite avoids a single vertical stack; final-video visible text follows approved Chinese project copy; weapon muzzle lines stay on intended targets and clear of allies across reverse angles; audible-character count is correct (each group is at most 100; excess is carried into the next group at a natural boundary, then recounted under the original dialogue classes); dialogue class and panel allocation are correct; previous-last to next-first handoffs are continuous and avoid undesigned same-person/same-scale/similar-composition jump cuts; reaction cutaways preserve continuous off-screen speech; combat-state wide shots contain the current relevant roster and objectives; named/stable unique identities appear exactly once unless explicitly scripted otherwise; HUD is audited as a labeled prop without replacing physical props; no more than four labeled identities appear per character sheet; props are limited to storyboard-used items; every storyboard and local/packed scene picture cell is 16:9 and matches declared pixel rectangles; colored storyboard marks are motion guides only and never appear in final video; packing order preserves storyboards > scenes > protagonists > supporting characters > props, stops as soon as the count reaches nine, and never deletes required views; standard mode has genuine reverse geometry and matching scene color; documented packed-scene mode retains all source-mode views; compact mode is used only for two or more coherent scenes with one to three labeled local sheets and no main/reverse; every listed scene and panel is covered by a clean color local composite preserving the actual cameras, fixed architecture and persistent damage; prioritize one-call final-composite generation or matching approved plates, supplementing only unclear or structurally wrong essential areas; no crop lineage remains; and props are production quality."
+            "MANUAL REVIEW STILL REQUIRED: each folder is one coherent task of variable duration, grouped by dialogue and narrative continuity rather than estimated seconds; current-arc protagonists use approved independent/paired sheets or documented 1+1 protagonist/support sheets under ordered nine-image optimization, with at most two protagonists per pure protagonist sheet, shared ground line, consistent scale, credible relative height, and complete Chinese-labeled front/side/back coverage; supporting-character sheets are single-row horizontal lineups, not stacked grids or card mosaics; recognizable crowd identities do not reuse one face/body template and every action-bearing identity has asset coverage; shot scale and angle progression are intentional; every struck creature, person, or robot with a consequential hit has an explicit injury, fall, disablement, or death reaction; dialogue includes concrete performance and active threat/task counterlines; pursuit distance, obstacles, route choices, and tactical state escalate; blocking is plausible relative to danger, cover, exits, obstacles, and firing lines; supporting-character view coverage follows actual group and direct next-group action needs, regardless of identity count; protagonists keep complete turnarounds; every exactly-three-unit composite avoids a single vertical stack; final-video visible text follows approved Chinese project copy; weapon muzzle lines stay on intended targets and clear of allies across reverse angles; audible-character count is correct (each new group is at most 80; excess is carried into the next group at a natural boundary, then recounted under the original dialogue classes); dialogue class and panel allocation are correct; previous-last to next-first handoffs are continuous and avoid undesigned same-person/same-scale/similar-composition jump cuts; reaction cutaways preserve continuous off-screen speech; combat-state wide shots contain the current relevant roster and objectives; named/stable unique identities appear exactly once unless explicitly scripted otherwise; HUD is audited as a labeled prop without replacing physical props; no more than four labeled identities appear per character sheet; props are limited to storyboard-used items; every storyboard and local/packed scene picture cell is 16:9 and matches declared pixel rectangles; colored storyboard marks are motion guides only and never appear in final video; packing order preserves storyboards > scenes > protagonists > supporting characters > props, stops as soon as the count reaches nine, and never deletes required views; standard mode has genuine reverse geometry and matching scene color; documented packed-scene mode retains all source-mode views; compact mode is used only for two or more coherent scenes with one to three labeled local sheets and no main/reverse; every listed scene and panel is covered by a clean color local composite preserving the actual cameras, fixed architecture and persistent damage; prioritize one-call final-composite generation or matching approved plates, supplementing only unclear or structurally wrong essential areas; no crop lineage remains; and props are production quality."
         )
     return 1 if errors else 0
 
