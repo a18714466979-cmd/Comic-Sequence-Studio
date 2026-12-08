@@ -4,7 +4,7 @@ description: Convert AI drama, motion-comic, or cinematic short-form scripts and
 ---
 # AI 漫剧故事板制片流程
 
-版本：14.10.7。完整生产任务使用 Seedance 2.0（SD2）。
+版本：14.10.8。完整生产任务使用 Seedance 2.0（SD2）。
 
 **本公开版的提交设置：** 使用 Seedance 2.0 生成时，每组在生成界面选择 **15 秒**。这只是提交设置，不是分组或剪辑时长目标；未实测或未获批准的剪辑时长仍记“待剪辑”，不得为填满15秒加镜或加速对白。
 

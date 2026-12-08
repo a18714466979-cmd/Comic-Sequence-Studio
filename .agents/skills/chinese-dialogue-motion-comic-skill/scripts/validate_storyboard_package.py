@@ -442,6 +442,100 @@ def cross_file_errors(production: str, sd2: str, group_id: str) -> list[str]:
     return errors
 
 
+def prompt_binding_errors(production: str, sd2: str, group_id: str,
+                          images: list[Path], *, chinese: bool) -> list[str]:
+    """Check declared upload and shot bindings against the package, not image content."""
+    errors = []
+    header = re.split(r"^分镜编号[ \t]*[：:]", sd2, maxsplit=1, flags=re.M)[0]
+    row_re = re.compile(r"^@图\s*(\d+)\s*[（(]([^\r\n]+?\.png)[）)]\s+(.+)$", re.I)
+    rows = []
+    for line in header.splitlines():
+        if not line.strip().startswith("@图"):
+            continue
+        m = row_re.fullmatch(line.strip())
+        if not m:
+            errors.append("@图 upload row must be @图N（actual filename.png） purpose")
+            continue
+        rows.append((int(m[1]), m[2], m[3]))
+    if not rows:
+        return errors + ["missing @图 upload list in the prompt header"]
+    files = {p.name for p in images}
+    names = [name for _, name, _ in rows]
+    refs = dict((number, name) for number, name, _ in rows)
+    if [number for number, _, _ in rows] != list(range(1, len(rows) + 1)):
+        errors.append("@图 upload IDs must be continuous, unique and ordered from @图1")
+    if len(names) != len(set(names)):
+        errors.append("@图 upload list repeats a filename")
+    if files != set(names):
+        errors.append(f"@图 upload filenames must match actual images exactly; missing: {sorted(files-set(names))}; unknown: {sorted(set(names)-files)}")
+
+    def image_kind(name: str) -> int:
+        low = name.casefold()
+        if "storyboard" in low:
+            return 0
+        if low.startswith("scene_") or "_scene_" in low:
+            return 3
+        if low.startswith("props_") or "_props_" in low or re.search(r"(?:^|_)(hud|ui)(?:_|\.)", low):
+            return 2
+        return 1
+
+    kinds = list(map(image_kind, names))
+    if not kinds or kinds[0] != 0 or kinds != sorted(kinds):
+        errors.append("@图 order must be storyboard pages first, then people, props/HUD and scenes")
+    # Verify declared consecutive page windows rather than sorting opaque filenames.
+    pages = [(name, purpose) for (_, name, purpose) in rows if image_kind(name) == 0]
+    if len(pages) > 1:
+        next_panel = 1
+        for name, purpose in pages:
+            page_size = re.search(r"(\d+)panel", name, re.I)
+            span = re.search(r"格号\s*([0-9]+)\s*[-–—至]\s*([0-9]+)", purpose)
+            if not page_size or not span:
+                errors.append(f"multi-page storyboard row needs a named panel count and 格号01–06 style range: {name}")
+                continue
+            start, stop = int(span[1]), int(span[2])
+            if start != next_panel or stop - start + 1 != int(page_size[1]):
+                errors.append(f"storyboard page ranges must follow playback order and match file panel counts: {name}")
+            next_panel = stop + 1
+
+    table = read_field_block(production, "场景局部对应表") or ""
+    expected = {}
+    for line in table.splitlines():
+        if "|" not in line:
+            continue
+        parts = [part.strip() for part in re.sub(r"^[-*•]\s*", "", line.strip()).split("|")]
+        if len(parts) != 5 or any(not part for part in parts):
+            errors.append("场景局部对应表 needs shot | actual scene PNG | plate label | location | description")
+            continue
+        shot, name, plate, location, _ = parts
+        if re.fullmatch(r"\d+[A-Za-z]?", shot):
+            shot = f"{group_id}-{shot}"
+        if shot in expected:
+            errors.append(f"场景局部对应表 duplicates {shot}")
+        if name not in files or image_kind(name) != 3:
+            errors.append(f"场景局部对应表 requires an actual scene filename: {name}")
+        if chinese and re.search(r"_(main|reverse)_16x9\.png$", name, re.I):
+            errors.append(f"场景局部对应表 cannot use main/reverse as a shot-local plate: {name}")
+        expected[shot] = (name, plate, location)
+    shots = shot_records(sd2, sd2=True, group_id=group_id)
+    if set(expected) != {shot for shot, _ in shots}:
+        errors.append("场景局部对应表 must bind each prompt shot to exactly one declared scene-local plate")
+    for shot, body in shots:
+        for number in re.findall(r"@图\s*(\d+)", body):
+            if int(number) not in refs:
+                errors.append(f"{shot}: @图{number} is not in the upload list")
+        env = inline_field(body, "场景/环境") or ""
+        bound = re.match(r"^@图\s*(\d+)\s*[|｜]\s*([^|｜]+?)\s*[|｜]\s*([^|｜]+?)(?:\s*[|｜].*)?$", env)
+        if not bound:
+            errors.append(f"{shot}: 场景/环境 must use @图N | plate label | location (optional fourth field: description)")
+            continue
+        number, plate, location = int(bound[1]), bound[2].strip(), bound[3].strip()
+        if shot in expected and (refs.get(number), plate, location) != expected[shot]:
+            errors.append(f"{shot}: 场景/环境 @图 filename, plate label or location differs from 场景局部对应表")
+    if not chinese and len(set(expected.values())) != len(expected):
+        errors.append("English groups require one distinct plate binding per shot")
+    return errors
+
+
 def sd2_global_constraint_errors(sd2: str) -> list[str]:
     errors = []
     prefix = re.split(r"^分镜编号[^\S\r\n]*[：:]", sd2, maxsplit=1, flags=re.MULTILINE)[0]
@@ -1022,8 +1116,10 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                     if dialogue_spec == "超过100字对白" and audible_count <= 100:
                         errors.append(f"{group.name}/{path.name}: 超过100字对白 requires more than 100 actual audible characters")
                     target = dialogue_panel_target(audible_count, dialogue_spec, allow_legacy=allow_legacy)
-                    if target is not None and not (panel_count == target or episode_tail and 1 <= panel_count < target):
-                        errors.append(f"{group.name}/{path.name}: {audible_count} audible characters with {dialogue_spec} requires {target} panels, or 1–{target-1} in a documented 整集尾组 (new groups still require at least 6 panels)")
+                    tail_min = 1 if allow_legacy else 6
+                    if target is not None and not (panel_count == target or episode_tail and tail_min <= panel_count < target):
+                        tail_note = f", or {tail_min}–{target-1} in a documented 整集尾组" if tail_min < target else ""
+                        errors.append(f"{group.name}/{path.name}: {audible_count} audible characters with {dialogue_spec} requires {target} panels{tail_note}")
 
             named_storyboard_counts: list[int] = []
             for storyboard in storyboards:
@@ -1125,6 +1221,9 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
             sd2 = sd2_path.read_text(encoding="utf-8-sig", errors="replace")
             if not allow_legacy:
                 errors.extend(f"{group.name}/{sd2_path.name}: {error}" for error in sd2_global_constraint_errors(sd2))
+                binding_group = inline_field(group_text, "分组") or group.name
+                errors.extend(f"{group.name}/{sd2_path.name}: {error}" for error in
+                              prompt_binding_errors(group_text, sd2, binding_group, images, chinese=True))
             if (read_field_block(group_text, "故事板运动标注") or "无") != "无":
                 marker_constraint = inline_field(sd2, "辅助标记约束") or inline_field(sd2, "公共限制") or ""
                 if not (re.search(r"辅助线|箭头|轨迹", marker_constraint) and re.search(r"(?:不得|不允许|禁止|不)[^\n。]{0,40}(?:成片|视频|出现)", marker_constraint)):
@@ -1137,7 +1236,7 @@ def validate(root: Path, *, allow_legacy: bool = False) -> tuple[list[str], list
                 "对白保全核对", "镜头节奏核对", "空间合理性核对", "群像差异化核对",
                 "追击节奏核对", "人物资产分表", "场景局部对应表", "资产清单",
                 "主角清单", "主角资产映射", "混合人物资产映射", "总发声字数", "组间镜头衔接核对",
-                "九图优化记录", "图格布局", "图格比例核对", "故事板运动标注", "场景视图映射",
+                "九图优化记录", "图格布局", "图格比例核对", "故事板运动标注", "场景视图映射", "图像验收记录",
                 "ZIP", "CRC",
             )
             for field in forbidden_sd2_fields:

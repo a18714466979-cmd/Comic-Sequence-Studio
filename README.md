@@ -18,8 +18,8 @@
 
 | Skill | 独立下载包 | 使用说明 |
 | --- | --- | --- |
-| 中文对白漫剧 skill **v14.8.11** | [下载中文对白漫剧 skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) | [中文对白版说明][zh-storyboard-guide] |
-| 英文对白漫剧 skill **v14.10.7** | [下载英文对白漫剧 skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) | [英文对白版说明][en-storyboard-guide] |
+| 中文对白漫剧 skill **v14.8.12** | [下载中文对白漫剧 skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) | [中文对白版说明][zh-storyboard-guide] |
+| 英文对白漫剧 skill **v14.10.8** | [下载英文对白漫剧 skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) | [英文对白版说明][en-storyboard-guide] |
 | 电商信息流视频复制 skill | [下载电商信息流视频复制 skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) | [电商视频复制说明][ecommerce-guide] |
 
 每个 ZIP 包含独立的 Skill 文件夹、`SKILL.md` 和该流程所需的参考资料及脚本。下载后解压，按所用客户端的 Skill 导入方式使用；客户端功能以实际提供的入口为准。
@@ -28,7 +28,7 @@
 
 按成片的**实际对白语言**选择。使用这两个 Skill 制作视频时，每组在视频生成界面选择 **15 秒**。这是提交设置，不是剪辑时长或对白能否播完的保证。
 
-| 规划项 | 中文对白漫剧 skill **v14.8.11** | 英文对白漫剧 skill **v14.10.7** |
+| 规划项 | 中文对白漫剧 skill **v14.8.12** | 英文对白漫剧 skill **v14.10.8** |
 | --- | --- | --- |
 | 每组实际发声上限 | 80 字（含 80）；对白、旁白、画外声和内心 OS 均计入 | 60 个英文词（含 60）；对白、旁白、画外声和无线电均计入 |
 | 1–2 句短对白 | 常规组 8 镜 | 常规组 8 镜 |
@@ -39,7 +39,7 @@
 
 长对白把已批准的语音连续分配到说话镜、听者反应或交代站位的有效全景。中文超限按自然语义顺延；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。不得重说、删词、加速或用空镜凑数。
 
-**本次只更新独立对话用 Skill。** 两版逐镜逐人交代站位、状态与可见情绪。中文版按实际文件名写上传顺序和逐镜局部引用，图像验收逐张记录实际尺寸及 100% 看图结果。桌面 v2.9.1 安装包和其他工作流不变。
+**本次只更新独立对话用 Skill。** 两版逐镜逐人交代站位、状态与可见情绪。中文版按实际文件名写上传顺序和逐镜局部引用，图像验收逐张记录实际尺寸及 100% 看图结果。本次补上 `@图` 文件名、故事板顺序与逐镜净板绑定校验，并统一模板，避免同一状态重复写。桌面 v2.9.1 安装包和其他工作流不变。
 
 ## 第一次打开
 
@@ -102,7 +102,7 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 - [English-dialogue motion comic skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) · [Guide][en-storyboard-guide]
 - [E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
 
-The standalone Seedance 2.0 packages are **Chinese v14.8.11** and **English v14.10.7**. Both use 8 panels for one or two short lines, 6 for longer/performance-heavy dialogue, 9–12 for silent fights, and 9–10 for other silent material. Every complete group has at least 6 meaningful panels. The Chinese cap is 80 spoken characters; English stays at 60 spoken words. Select **15 seconds** per group in the generator; this is a submission setting, not the edit runtime. See the [standalone Skill changelog][changes].
+The standalone Seedance 2.0 packages are **Chinese v14.8.12** and **English v14.10.8**. Both use 8 panels for one or two short lines, 6 for longer/performance-heavy dialogue, 9–12 for silent fights, and 9–10 for other silent material. Every complete group has at least 6 meaningful panels. The Chinese cap is 80 spoken characters; English stays at 60 spoken words. Select **15 seconds** per group in the generator; this is a submission setting, not the edit runtime. Strict checks now enforce upload filenames, board order and shot-to-plate bindings. See the [standalone Skill changelog][changes].
 
 
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.

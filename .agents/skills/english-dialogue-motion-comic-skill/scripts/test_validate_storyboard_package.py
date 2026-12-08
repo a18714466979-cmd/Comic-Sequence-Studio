@@ -72,7 +72,41 @@ class ValidatorTests(unittest.TestCase):
             text += (f'对白编号：D{i+1:03}\n对白衔接：D{i+1:03}=首说\n对白：凯尔：“Move.”\n' if speaking else '对白编号：无\n对白衔接：无\n对白：无\n')
         return text
 
-    def build_sd2(self, count=8, dialogue='short'):
+    def bind_prompt(self, text, prompt):
+        def kind(p):
+            name = p.name
+            return 0 if "storyboard" in name else 3 if name.startswith("scene_") or "_scene_" in name else 2 if "props" in name else 1
+        paths = sorted(self.group.glob("*.png"), key=lambda p: (kind(p), p.name))
+        uploads = {p.name: idx for idx, p in enumerate(paths, 1)}
+        upload_lines, first = [], 1
+        pages = [p for p in paths if kind(p) == 0]
+        for path in paths:
+            purpose = "测试用"
+            if path in pages and len(pages) > 1:
+                found = re.search(r"(\d+)panel", path.name)
+                if found:
+                    last = first + int(found[1]) - 1
+                    purpose = f"格号{first:02}–{last:02}"
+                    first = last + 1
+            upload_lines.append(f"@图{uploads[path.name]}（{path.name}） {purpose}")
+        head, rest = prompt.split("\n", 1)
+        prompt = head + "\n按故事板格号硬切。\n" + "\n".join(upload_lines) + "\n" + rest
+        mapping = {}
+        for row in (v.read_field_block(text, "场景局部对应表") or "").splitlines():
+            fields = [part.strip() for part in row.lstrip("- ").split("|")]
+            if len(fields) == 5:
+                shot, name, slot, place, _ = fields
+                mapping[shot] = (name, slot, place)
+        blocks = prompt.split("分镜编号：")
+        for index, shot in enumerate(blocks[1:], 1):
+            shot_id = shot.splitlines()[0]
+            if shot_id in mapping:
+                name, slot, place = mapping[shot_id]
+                if name in uploads:
+                    blocks[index] = shot.replace("场景/环境：测试场景", f"场景/环境：@图{uploads[name]} | {slot} | {place}", 1)
+        return "分镜编号：".join(blocks)
+
+    def build_sd2(self, count=8, dialogue='short', production=None):
         text='分组：SB01\n场景/总体状态：测试场景，固定状态\n公共限制：不克隆角色；保持轴线\n'
         text+='视频上色约束：按彩色资产上色，禁止黑白、灰度或线稿成片帧。\n'
         text+='视频文字约束：禁止成片中文，仅允许英文或通用符号。\n'
@@ -83,7 +117,8 @@ class ValidatorTests(unittest.TestCase):
             text += '动作：环境状态变化\n运镜：固定\n场景/环境：测试场景\n'
             text += ('对白：凯尔：“Move.”\n' if speaking else '对白：无\n')
             text += '声音/音效：环境声\n本镜必要限制：无\n'
-        return text
+        production = self.build_text(count, dialogue) if production is None else production
+        return self.bind_prompt(production, text)
 
     def reuse_ledger(self):
         rows=[]
@@ -122,7 +157,7 @@ class ValidatorTests(unittest.TestCase):
         else:
             dialogue='short'
         if sd2_text is None:
-            sd2_text = self.build_sd2(count, dialogue)
+            sd2_text = self.build_sd2(count, dialogue, production=use_text)
             # Fixture prompts inherit audible source fragments, including continuations.
             source = __import__('re').split(r'^分镜(?:\s|[：:])',use_text,flags=__import__('re').MULTILINE)[1:]
             prompts = sd2_text.split('分镜编号：')
@@ -140,6 +175,25 @@ class ValidatorTests(unittest.TestCase):
         counts=[sum(counts)]
         for index,count in enumerate(counts):
             self.mono.save(self.group / f'storyboard_{index}_{count}panel_bw_16x9.png')
+
+    def test_strict_upload_bindings(self):
+        good = self.build_sd2()
+        self.assertEqual(self.check(sd2_text=good), [])
+        cases = [
+            (re.sub(r"^@图.*\n", "", good, flags=re.M), "missing @图 upload list"),
+            (re.sub(r"^(@图1（).*?(）)", r"\1missing.png\2", good, count=1, flags=re.M), "unknown:"),
+            (good.replace("@图2（", "@图1（", 1), "continuous, unique and ordered"),
+            (good.replace(" | 局部01 | ", " | 局部99 | ", 1), "differs from 场景局部对应表"),
+            (re.sub(r"^场景/环境：@图[0-9]+", "场景/环境：@图1", good, count=1, flags=re.M), "differs from 场景局部对应表"),
+        ]
+        wrong_order = re.sub(r"^@图(1|2)（([^\n]+)）(.+)$",
+                             lambda m: "@图"+m[1]+"（"+re.findall(r"^@图" + ("2" if m[1]=="1" else "1") + r"（([^\n]+)）", good, re.M)[0]+"）"+m[3],
+                             good, flags=re.M)
+        cases.append((wrong_order, "storyboard pages first"))
+        for bad, message in cases:
+            with self.subTest(message=message):
+                self.assertTrue(any(message in e for e in self.check(sd2_text=bad)))
+        self.assertEqual(self.check(sd2_text=cases[0][0], legacy=True), [])
 
     def test_baseline(self): self.assertEqual(self.check(), [])
 

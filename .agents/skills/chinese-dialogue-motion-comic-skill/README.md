@@ -1,6 +1,6 @@
 # 中文对白漫剧 skill | Chinese-dialogue Motion Comic Skill
 
-[简体中文](#简体中文) · [English](#english) · [Skill v14.8.11](SKILL.md)
+[简体中文](#简体中文) · [English](#english) · [Skill v14.8.12](SKILL.md)
 
 [下载 中文对白漫剧 skill ZIP](../../../downloads/chinese-dialogue-motion-comic-skill.zip)
 
@@ -64,6 +64,8 @@
 
 解压制作包，打开本组 `SD2_prompt.txt`。按照文件开头的 `@图1`、`@图2` 顺序上传本组图片，再复制整份提示词。在支持按上传顺序识别 `@图N` 的视频入口，各张图的引用已经写好，可直接粘贴使用，无需逐张重新绑定。中文版每组最多 80 个发声字；10、11、12 格默认分别分成 6＋4、6＋5、6＋6，整组格号连续。多页先传故事板，再按提示词清单上传其他参考。 多人镜头逐人写位置、状态和可见情绪；验收逐张记录实际图像尺寸和 100% 查看结果。
 
+新版会核对 `@图` 序号、实际文件名、故事板顺序以及逐镜净板引用。逐镜场景行按 `@图N | 局部名或号 | 地点` 填，与生产 TXT 中的同镜号一致。旧包仅在明确使用 `--allow-legacy` 复验时沿用旧校验口径。
+
 ### 一键制作
 
 **每次只提交预计成片时长不超过 90 秒的剧本。** 超过就按完整情节段拆批，逐批保留前一段的末镜状态。90 秒用于控制单次任务范围，具体分组仍按戏剧节拍、对白负荷和画面承接决定。对白密集、动作复杂或场景多时，拆成更短的批次。每个镜头要有明确的叙事或表演价值，避免重复拆同一动作。
@@ -125,6 +127,8 @@ Outline or script:
 Select **15 seconds** per group in the generation interface. This is a submission setting, not a target runtime for editing or a guarantee that all dialogue will fit.
 
 Unzip the delivery and open the group's `SD2_prompt.txt`. Upload the images in the `@图1`, `@图2`, and subsequent order shown at the top, then paste the entire prompt. In video interfaces that resolve `@图N` by upload order, the references are already written and require no manual rebinding. The Chinese cap is 80 spoken characters. Groups of 10, 11 or 12 panels default to two storyboard pages: 6+4, 6+5 or 6+6. Upload both pages first, in order. In multi-person shots, specify each visible person’s position, state and visible emotion. Inspect every image at 100% and record its actual dimensions and findings.
+
+Strict validation checks the numbered upload list against the actual files, board order, and each shot’s scene-plate binding. Use `@图N | plate label | location` in the scene line. Use `--allow-legacy` only when checking a historical package.
 
 ### One-pass workflow
 

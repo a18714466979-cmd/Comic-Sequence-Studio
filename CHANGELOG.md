@@ -2,6 +2,17 @@
 
 桌面版历史见[桌面版更新日志](https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/codex/chinese-production/CHANGELOG.md)；本页记录独立 Skill，不代表桌面安装包升级。
 
+## 2026-12-08 · Seedance 2.0 绑图与模板修订
+
+[中文对白 v14.8.12](downloads/chinese-dialogue-motion-comic-skill.zip) · [英文对白 v14.10.8](downloads/english-dialogue-motion-comic-skill.zip)
+
+- 严格核验 `@图` 的连续编号、实际文件名、故事板顺序及逐镜净板引用。不再放行缺清单、错图或错局部；旧制作包可显式用 `--allow-legacy` 复验。
+- 中文：集中分组规则，统一 8 格示例，补齐实际图像验收字段；辅助标记禁令在模型提示词中只写一次。
+- 两版：逐人开镜状态和镜内变化分开写。英文仅标准 8 格的短对白容量拆组可以在符合条件时用 6–7 格；长对白仍是 6 格。
+- 80 字／60 词、至少 6 个有效格、原有 15 秒提交设置不变。桌面 v2.9.1、Seedance 2.5 和电商 Skill 未改。
+
+**English summary:** Adds strict upload/file/board-order and shot-plate validation, aligns the Chinese template, and separates opening cast state from within-shot changes. The English 6–7-panel capacity exception is limited to qualifying 8-panel short-dialogue groups.
+
 ## 2026-12-08 · Seedance 2.0
 
 [中文对白 v14.8.11](downloads/chinese-dialogue-motion-comic-skill.zip) · [英文对白 v14.10.7](downloads/english-dialogue-motion-comic-skill.zip)

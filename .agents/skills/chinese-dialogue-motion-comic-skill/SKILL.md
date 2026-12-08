@@ -1,11 +1,11 @@
 ---
 name: chinese-dialogue-motion-comic-skill
-description: 中文漫剧故事板制片流程 v14.8.11。用于中文漫剧项目，或用户明确点名使用中文漫剧技能时。按批准剧本拆分镜、补充整集人物资产、组织单组九图参考与16:9线稿故事板、保留中文对白与文字、管理连续性并验证SD2制作交付ZIP。保留为独立的中文漫剧版本，不替代通用AI漫剧故事板制片流程。
+description: 中文漫剧故事板制片流程 v14.8.12。用于中文漫剧项目，或用户明确点名使用中文漫剧技能时。按批准剧本拆分镜、补充整集人物资产、组织单组九图参考与16:9线稿故事板、保留中文对白与文字、管理连续性并验证SD2制作交付ZIP。保留为独立的中文漫剧版本，不替代通用AI漫剧故事板制片流程。
 ---
 
 # Produce AI Drama Storyboards
 
-Version: 14.8.11. Use Seedance 2.0 (SD2) for this production workflow.
+Version: 14.8.12. Use Seedance 2.0 (SD2) for this production workflow.
 
 **本公开版的提交设置：** 使用 Seedance 2.0 生成时，每组在生成界面选择 **15 秒**。这只是提交设置，不是分组或剪辑时长目标；未实测或未获批准的剪辑时长仍记“待剪辑”，不得为填满15秒加镜或加速对白。
 
@@ -76,54 +76,9 @@ For a whole-episode character-library task, complete the episode rule above. For
 
 Read [workflow-standard.md](references/workflow-standard.md) before designing shots or images. Read [package-template.md](references/package-template.md) before creating folders, filenames, or TXT files.
 
-## Grouping Rules
+## 分组规则
 
-### 无对白分组与分页
-
-纯打斗无对白9—12格，其他无对白9—10格。OS、旁白和画外同期声均按对白计。具体格数、分页及有效镜头要求见下文。
-
-### 总发声字数上限与顺延分组规则（v14.8.11）
-
-**长对白自动重分镜。** 当对白在少量格子（例如3格）已达到容量，或下一段将超限，先锁定合法声轨切点并逐组重算，再在连续发声期间拆出有信息量的听者反应或能交代人物位置、距离、环境变化的全景。换到听者／环境时，仍是原说话人的画外同期声，按各镜实际发声片段分配；听者不代说、不做说话口型，不重复、删词或加速。每个完整故事板组至少6个有效格，不能用重复表情、静态空镜、延长停顿或新增剧情凑格；邻近镜头可重排或合入，仍凑不出6个有效格时留待制作并说明缺口，不交低于6格的完整组。局部交付如单图或首尾帧不套此门槛。
-
-先统计本组实际发声文字，再判定故事板格数。对白、画外同期声、旁白、内心OS均计入；只统计各镜实际播放的台词片段，不计说话人姓名、说明、对白编号、标点及空白。每个汉字、每位数字、每个英文字母各计1字；连续跨镜台词按片段累计，不把完整源句在每镜重复统计；剧本明确再次说出的重复台词仍计入。
-
-- **每组总发声字数不得超过80字（含80字）。拟分组达到81字及以上时，必须将超出内容按语义、对白轮次、动作因果和表演转折顺延到下一组；不得借用旧版四格规则。**可以在第80字之前选择自然切点，不机械截断句子，不删改批准台词，不改变剧情顺序。
-- 单条长对白本身超过80字时，按自然分句或语义停顿跨组续说，保持同一对白编号；每组只记录实际播放片段，不能重读、漏字或改变说话人。各组进入/退出状态及声画衔接必须连续。
-- **拆组后逐组重算字数和对白分类，再决定格数。**1—2句短对白8格；三句以上或存在长对白/表演型对白6格；纯打斗无对白9—12格、其他无对白9—10格（整集尾组最低6格）。不得沿用拆分前整段字数、句数或统一改为4格。
-- 80字是每组发声上限，不是固定时长或15秒可播完的保证。多人换话、哭腔停顿、动作及连续OS仍可在80字以内进一步拆组；吐字清楚、说话人明确，不吞字、不重读、不机械加速，不凑镜头。
-- 保留全部批准对白及必要剧情。禁止在单格内拼多个独立镜头、删镜头或删台词。整集尾组可按实际有效内容放宽常规目标，但仍至少6格；不足先回到前组重新划界，无合适内容则保留待制作并说明，不交付不合格整组；批次尾部不足格数按原待制作规则处理。尾组例外只放宽格数，不放宽80字发声上限。
-- 在权威生产TXT记录 `总发声字数` 和 `对白保全核对`，记录跨组续说及全部台词去向；SD2提示词只保留实际执行片段和必要声画衔接，不放字数审计或对白编号。校验器从逐镜对白独立重算，81字及以上直接报错，即使声明为4格或整集尾组也不得通过；已交付旧包不自动改稿，仅显式旧版校验允许历史四格规则。
-
-### 组间人物景别与反应镜头衔接（v14.8.5）
-
-组间构图和动作衔接按 `references/production-continuity-gates.md` 的「相邻镜头、细拆与实图复核」执行。
-
-对白不必全程对着说话人：保留说话人的关键表演，可让声音作为画外同期声连续播放，同时切到听者的委屈、隐忍、冷漠认同或理所当然等具体反应。只取当前剧情支持且有新情绪信息的反应，不凭空加入事件或对白；听者不代说、不做说话人口型，切镜不重读。声音跨组续说时，两组分别只写本组片段。
-
-在权威生产TXT写 `组间镜头衔接核对`：明确上一组末镜及本组首镜的主体、景别、动作状态、轴线和所用连接方式；首组说明开场，末组说明结尾或下一组交接。SD2提示词仅保留具体执行需要的进入动作、声画承接、视线及机位约束，不复制审计说明。截图或实际视频暴露相似构图跳变时，优先修复该组边界及必要邻镜，不重设计批准身份和场景。
-
-
-- **One group folder equals one coherent video-model storyboard task, with no fixed duration.** Build groups around distinct narrative beats, dialogue capacity, location, and action continuity, not the source script's top-level number or estimated seconds. Adjacent source numbers may share a folder when continuity holds; one source number may span groups when its meaningful beats exceed a group's panel capacity.
-- When total audible characters are at most 80, for a group with **one or two short spoken lines**, use exactly 8 storyboard panels for a regular group; apply the batch-tail/episode-ending exceptions below. Use the additional panels for meaningful setup, listener reaction, action causality, or the resulting state; never add repetitive filler.
-- When total audible characters are at most 80, for a group with **three or more spoken lines, or any long/performance-heavy line**, use exactly 6 storyboard panels for a regular group; apply the batch-tail/episode-ending exceptions below.
-- 纯打斗无对白组9—12格，按有效攻防节奏选：需要观察、蓄势或反应空间时偏9格，紧密连续推进可到12格；记录“内容类型：纯打斗”和具体“打斗节奏依据”。其他无对白动作、扫描、分析、闪回、认知仍为9—10格；只要有实际发声就按对白分类。 整集尾组可按实际有效内容放宽常规目标，但仍至少6格；不足先回到前组重新划界，无合适内容则保留待制作并说明，不交付不合格整组。
-- 10、11、12格默认同组两张，格数分别为6＋4、6＋5、6＋6；只有九图优化最后阶段才可清晰合成对应格数的一张。格号跨页连续；同一组只用一对TXT，按实际上传图数计预算。
-- **One independent information unit equals one storyboard panel.** If a scan, flashback, analysis, HUD readout, route explanation, systems-understanding beat, or montage contains multiple independent images/locations/objects, split them into sequential panels. Do not place several mini-scenes, picture-in-picture windows, multi-location tiles, or poster-like information blocks inside one storyboard panel.
-- A final synthesis/result panel may summarize connections only after the component information has been established in separate panels.
-- Prefer a group boundary at a scene change, dialogue turn that needs its own performance, major reveal, or coherent action boundary. A location cut alone does not require a new folder: for two or more distinct scenes in one coherent task, test the compact multi-scene asset mode and the full nine-image count before splitting. Do not join unrelated material or pad a thin group.
-- Keep one group independently usable by the video model. Duplicate the approved reference files that the group actually needs.
-- Do not inflate or compress the shot count merely to fill a template.
-
-### Dialogue classification and batch-tail exceptions
-
-Count unique approved source dialogue records, not punctuation or camera cuts. A short emotional command, shout or reply remains short dialogue. Use the long/performance-heavy class for sustained speech requiring substantial pauses, emotional turns, or repeated interruptions; emotion alone does not trigger it. Enforce the 80-audible-character ceiling first and carry excess material into the next group at a natural semantic/action boundary; recount each group and apply the 6/8-panel dialogue classes. Do not impose a fixed duration, timing probes, or estimated-capacity gates.
-
-At a batch boundary, if the remaining meaningful shots cannot fill the required 6/8 panels and cannot be coherently merged, defer their storyboard and production group. Preserve complete text records and IDs in top-level `待制作分镜.txt`; list exact pending IDs/count and handoff states in `README.txt`, explicitly stating they need grouping with the next batch and are neither omitted nor completed. Start the next batch with those pending shots and recheck continuity. Pending text is not an incomplete SB production folder and is not passed through full-group validation.
-
-整集尾组可按实际有效内容放宽常规目标，但仍至少6格；不足先回到前组重新划界，无合适内容则保留待制作并说明，不交付不合格整组。 真实结尾写“分组状态：整集尾组”、实际格数和具体“尾组说明”；常规组写“常规”。
-
-Give each approved dialogue record a stable source ID. Each panel uses `对白编号：D001` (multiple IDs separated by `；`, silent panels `无`) and `对白衔接：D001=首说` or `D001=续说`. A continuous line across camera cuts keeps the same ID, lists only its audible segment in each panel, and is counted once; a later deliberate repetition uses a new source ID. Keep these fields separate from spoken content, and map IDs to shots in `对白保全核对`.
+分组类别、发声计数、长对白拆镜、6格下限、跨组续说和尾组交接统一以 [制作标准：分组规则](references/workflow-standard.md#3-分组规则) 为准。模板与校验器不得另设口径。
 
 ### Anti-padding and action-density gate
 
@@ -325,7 +280,7 @@ The authoritative production record may retain the detailed audit fields needed 
 
 Add a compact `人物资产核对` section. List only the characters/groups actually present; do not create empty categories merely for template completeness. Record each numbered character sheet and the identities it contains, with no more than four identities per sheet. Use `其他人物合集：无` only when genuinely none are present.
 
-Add one `辅助标记约束` field: 彩色辅助线、箭头、轨迹、图例和参考标签仅说明运动，不得出现在成片，不得作为道具、光束或特效。Include this same concise constraint once in SD2_prompt.txt.
+生产 TXT 单列 `辅助标记约束`；模型提示词只在 `公共限制` 写一次，按 [交付模板](references/package-template.md) 执行。
 
 Add one `视频上色约束` field stating that every final video frame must use the delivered color character, scene, and actually present prop references for color and material rendering. The storyboard controls shots, staging, composition, and action only. Final video must contain no black-and-white, grayscale, uncolored, or line-art frame. Do not put storyboard-production restrictions such as `故事板不得添加彩色、灰洗或任何色块` into the TXT/video prompt.
 
@@ -346,7 +301,6 @@ If timing is not reliable, use `待剪辑` or `未指定`; never invent exact ti
 ## Delivery Contract
 
 A batch with explicitly documented deferred tail shots is complete for the finished production groups plus pending text; do not describe pending storyboards as finished. The episode-ending exception above qualifies normal panel counts.
-
 
 - Give every coherent storyboard group its own folder; do not mirror source numbering or estimated seconds mechanically.
 - Include:
