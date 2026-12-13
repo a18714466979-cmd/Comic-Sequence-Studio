@@ -1,0 +1,13 @@
+interface:
+  display_name: AI 漫剧故事板制片流程 · SD2.5
+  short_description: 用 Seedance 2.5 制作和验收 AI 漫剧故事板、素材与提示词
+  default_prompt: 用 $produce-sd25-drama-storyboards 制作当前剧本的 SD2.5 故事板组。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

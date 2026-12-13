@@ -2,6 +2,23 @@
 
 桌面版历史见[桌面版更新日志](https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/codex/chinese-production/CHANGELOG.md)；本页记录独立 Skill，不代表桌面安装包升级。
 
+## 2026-12-13 · Seedance 2.5 独立 Skill v1.0.27
+
+[下载 SD2.5 ZIP](downloads/produce-sd25-drama-storyboards.zip) · [使用说明](.agents/skills/produce-sd25-drama-storyboards/README.md) · [查看规则](.agents/skills/produce-sd25-drama-storyboards/SKILL.md)
+
+本仓库首次发布 SD2.5 独立流程。以下为 v1.0.26 到 v1.0.27 的变化。
+
+- 普通镜含普通跟拍沿用十栏，兼容已批准的普通七栏。只有原定跨格一镜到底才用一个范围标题和一套十栏，按格映射可见人物、动作与表演、对白和彩色参考。翻页、换焦、换跟不自动切镜。
+- 普通镜一镜一个主要信息，连续段一格一个关键变化。保全同一因果的触发、动作、接触和结果，新增镜头仍需确认。
+- 同一人连续发言跨句、跨格累计。满 12 个英文词安排有效画面变化，持续看说话人须记录表演依据。双人同一摄影镜头合计超过 15 词须拆开，未超仍检查单人门槛和 720P 辨识度。
+- 短对白也可随动作提前接画，原人画外续完尾词，听者在原声中闭口反应，不重念、不为反应另加两格。
+- 故事板提供机位、构图、人物、空间、动作、受力和特效范围，正式彩色资产确定外观。禁止直接给线稿上色。共用场景只在上传清单引用图号。
+- 分开统计有效格、摄影镜头、真实切点和提交次数。独立镜头与连续段每个拍点均按顺序演完，整组一次生成。
+- 后续可见的持续破坏须有对应损伤参考，跨组核实际尾画。复用合格图，只补受影响角度，后态不得提前引用。
+- 校验器展开两份 TXT 的范围并按格核对源 ID 映射、页号、人数、对白、引用与切点。旧版 v1.0.26 制作包可用 `--review-1026` 复查。
+
+**English summary** — The standalone SD2.5 Skill now supports mixed single shots and multi-panel takes, speech-aware cutaways, persistent damage references and panel-by-panel validation of both text files. Seedance 2.0, the desktop app and the e-commerce Skill are unchanged.
+
 ## 2026-12-08 · Seedance 2.0 绑图与模板修订
 
 [中文对白 v14.8.12](downloads/chinese-dialogue-motion-comic-skill.zip) · [英文对白 v14.10.8](downloads/english-dialogue-motion-comic-skill.zip)

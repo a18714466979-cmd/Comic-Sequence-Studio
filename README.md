@@ -2,11 +2,11 @@
 
 面向 **字节跳动 Seedance 2.0** 的 Windows / macOS 漫剧工具台。把一集定稿带进来，拆成分镜和故事板组，复用角色、场景和道具，最后交付每组的参考图与视频提示词。已有分镜、图片或交付 ZIP 时，可以直接从对应工序开始。
 
-> **持续更新中**　部分功能和操作方式会随版本调整。请按成片对白语言选择 [中文对白漫剧 skill][zh-storyboard-guide] 或 [英文对白漫剧 skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
+> **持续更新中**　部分功能和操作方式会随版本调整。使用 Seedance 2.5 请看 [SD2.5 独立 Skill][sd25-guide]。使用 Seedance 2.0 请按成片对白语言选择 [中文对白漫剧 skill][zh-storyboard-guide] 或 [英文对白漫剧 skill][en-storyboard-guide]，查看从分镜到制作包的详细流程。（喜欢的话，欢迎给仓库点个 Star ⭐）
 >
 > **桌面版 · API 接入**　AI 拆镜、图片审核和生图功能需要在「API 接入」中配置对应的模型服务。
 >
-> **直接在对话里制作**　按上方的中文或英文 Skill 指南，打开 [ChatGPT Work](https://chatgpt.com/) 或 [豆包工作](https://www.doubao.com/work)。在 ChatGPT Work 输入 `@` 选择已加载的 Skill。在豆包工作可尝试导入本地 Skill，也可把指南、剧本和参考图发到任务里，分步完成分镜和生图。
+> **直接在对话里制作**　按所选模型的 Skill 指南，打开 [ChatGPT Work](https://chatgpt.com/) 或 [豆包工作](https://www.doubao.com/work)。在 ChatGPT Work 输入 `@` 选择已加载的 Skill。在豆包工作可尝试导入本地 Skill，也可把指南、剧本和参考图发到任务里，分步完成分镜和生图。
 >
 > **豆包生图 · Seedream 5.5**　豆包 App 或网页版可在「图像生成」里选择该模型，豆包工作可在「技能」里查找，入口以客户端显示为准。先确认分镜和参考图，再按组生成故事板或补资产，出图后逐格核对人物、机位和道具。[字节跳动官方说明](https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5?view_from=content_recommend)
 
@@ -14,15 +14,20 @@
 
 [v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [电商信息流视频复制 skill 教程][ecommerce-guide] · [Skill 更新日志][changes] · [桌面版更新日志][desktop-changes] · [漫剧工具台源码][source] · [English](#english)
 
-## 三个 Skill 下载
+## 四个 Skill 下载
 
 | Skill | 独立下载包 | 使用说明 |
 | --- | --- | --- |
+| Seedance 2.5 英文对白漫剧 **v1.0.27** | [下载 SD2.5 Skill ZIP](downloads/produce-sd25-drama-storyboards.zip) | [SD2.5 使用说明][sd25-guide] |
 | 中文对白漫剧 skill **v14.8.12** | [下载中文对白漫剧 skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) | [中文对白版说明][zh-storyboard-guide] |
 | 英文对白漫剧 skill **v14.10.8** | [下载英文对白漫剧 skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) | [英文对白版说明][en-storyboard-guide] |
 | 电商信息流视频复制 skill | [下载电商信息流视频复制 skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) | [电商视频复制说明][ecommerce-guide] |
 
 每个 ZIP 包含独立的 Skill 文件夹、`SKILL.md` 和该流程所需的参考资料及脚本。下载后解压，按所用客户端的 Skill 导入方式使用；客户端功能以实际提供的入口为准。
+
+### Seedance 2.5 独立流程
+
+使用批准的英文对白，每组最多 130 词。普通跟拍仍按独立镜头写。原分镜指定跨格一镜到底时，整条共用一套十栏，逐格保留动作和对白。详见 [分组、连续跟镜与校验示例][sd25-guide]。下方 15 秒设置仅适用于 Seedance 2.0。
 
 ### 中英文对白版怎样选择（Seedance 2.0）
 
@@ -39,7 +44,7 @@
 
 长对白把已批准的语音连续分配到说话镜、听者反应或交代站位的有效全景。中文超限按自然语义顺延；英文把放不下的下一整句移至下一组，单句超过 60 词须先确认调整。不得重说、删词、加速或用空镜凑数。
 
-**本次只更新独立对话用 Skill。** 两版逐镜逐人交代站位、状态与可见情绪。中文版按实际文件名写上传顺序和逐镜局部引用，图像验收逐张记录实际尺寸及 100% 看图结果。本次补上 `@图` 文件名、故事板顺序与逐镜净板绑定校验，并统一模板，避免同一状态重复写。桌面 v2.9.1 安装包和其他工作流不变。
+**Seedance 2.0 独立 Skill 更新。** 两版逐镜逐人交代站位、状态与可见情绪。中文版按实际文件名写上传顺序和逐镜局部引用，图像验收逐张记录实际尺寸及 100% 看图结果。本次补上 `@图` 文件名、故事板顺序与逐镜净板绑定校验，并统一模板，避免同一状态重复写。桌面 v2.9.1 安装包和其他工作流不变。
 
 ## 第一次打开
 
@@ -78,7 +83,6 @@ EXE 与两种 DMG 均自带 Python 运行环境。要确认 Mac 型号，点「�
 
 | 计划中的独立流程 | 当前状态 |
 | --- | --- |
-| Seedance 2.5 制作流程 | 尚未上线 |
 | MAGI 2 制作流程 | 尚未上线 |
 
 ## v2.9.1 的验收范围
@@ -98,6 +102,7 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 
 ### Download the skills
 
+- [Seedance 2.5 storyboard Skill v1.0.27 ZIP](downloads/produce-sd25-drama-storyboards.zip) · [Guide][sd25-guide] · English dialogue, up to 130 spoken words per group
 - [Chinese-dialogue motion comic skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) · [Guide][zh-storyboard-guide]
 - [English-dialogue motion comic skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) · [Guide][en-storyboard-guide]
 - [E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
@@ -107,11 +112,11 @@ The standalone Seedance 2.0 packages are **Chinese v14.8.12** and **English v14.
 
 **Comic Sequence Studio** is a Windows and macOS workbench for preparing and reviewing storyboard deliveries for ByteDance Seedance 2.0. Start with an approved script, carry shots and references into the next stage, or open existing local work. The output is a group, episode or series ZIP for production.
 
-> **In active development.** Features and workflows may change between releases. Choose the [Chinese-dialogue motion comic skill][zh-storyboard-guide] or the [English-dialogue motion comic skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
+> **In active development.** Features and workflows may change between releases. For Seedance 2.5, use the [SD2.5 Skill][sd25-guide]. For Seedance 2.0, choose the [Chinese-dialogue motion comic skill][zh-storyboard-guide] or the [English-dialogue motion comic skill][en-storyboard-guide] based on the language of the dialogue. Each guide covers shot breakdown through package delivery. (If you like the project, please give the repository a star.)
 >
 > **Desktop app · API setup.** Configure the model services under **API Connections** for AI shot breakdown, image review, and image generation.
 >
-> **Work in a chat.** Follow the Chinese or English Skill guide above in [ChatGPT Work](https://chatgpt.com/) or [Doubao Work](https://www.doubao.com/work). In ChatGPT Work, use `@` to select a Skill available in your workspace. In Doubao Work, try importing the local Skill, or provide the guide, script, and reference images and work through the shot breakdown and image generation step by step.
+> **Work in a chat.** Follow the guide for your chosen model in [ChatGPT Work](https://chatgpt.com/) or [Doubao Work](https://www.doubao.com/work). In ChatGPT Work, use `@` to select a Skill available in your workspace. In Doubao Work, try importing the local Skill, or provide the guide, script, and reference images and work through the shot breakdown and image generation step by step.
 >
 > **Doubao image generation · Seedream 5.5.** Look for the model under Image Generation in Doubao or Skills in Doubao Work, where available. Approve the shot list and reference images first, then generate the boards or fill asset gaps by group. Check characters, camera angles, and props panel by panel. [Official announcement (Chinese)](https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5?view_from=content_recommend)
 
@@ -135,7 +140,6 @@ For the original Windows ZIP, the Windows job passed all 353 automated tests, in
 
 | Independent production workflow | Status |
 | --- | --- |
-| Seedance 2.5 | Unreleased |
 | MAGI 2 | Unreleased |
 
 [installer-win-job]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46141045977/job/140966872648
@@ -148,6 +152,7 @@ For the original Windows ZIP, the Windows job passed all 353 automated tests, in
 [run]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46137217538
 [windows-job]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46137217538/job/140955258699
 [guide]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/blob/codex/chinese-production/WINDOWS-TRYOUT.md
+[sd25-guide]: .agents/skills/produce-sd25-drama-storyboards/README.md
 [zh-storyboard-guide]: .agents/skills/chinese-dialogue-motion-comic-skill/README.md
 [en-storyboard-guide]: .agents/skills/english-dialogue-motion-comic-skill/README.md
 [ecommerce-guide]: .agents/skills/ecommerce-feed-video-copy-skill/README.md
