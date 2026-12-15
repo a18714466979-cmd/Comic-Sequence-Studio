@@ -12,7 +12,7 @@
 
 **[Windows x64 EXE][win-exe] · [Mac Apple 芯片 DMG][mac-arm] · [Mac Intel DMG][mac-intel]**
 
-[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [电商信息流视频复制 skill 教程][ecommerce-guide] · [Skill 更新日志][changes] · [桌面版更新日志][desktop-changes] · [漫剧工具台源码][source] · [English](#english)
+[v2.9.1 全部下载与发布说明][release] · [Windows ZIP][trial] · [操作指南][guide] · [Seedance 2.0 电商信息流视频复制 skill 教程][ecommerce-guide] · [Skill 更新日志][changes] · [桌面版更新日志][desktop-changes] · [漫剧工具台源码][source] · [English](#english)
 
 ## 四个 Skill 下载
 
@@ -21,7 +21,7 @@
 | Seedance 2.5 英文对白漫剧 **v1.0.27** | [下载 SD2.5 Skill ZIP](downloads/produce-sd25-drama-storyboards.zip) | [SD2.5 使用说明][sd25-guide] |
 | Seedance 2.0 中文对白漫剧 skill **v14.8.12** | [下载 Seedance 2.0 中文对白漫剧 skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) | [中文对白版说明][zh-storyboard-guide] |
 | Seedance 2.0 英文对白漫剧 skill **v14.10.8** | [下载 Seedance 2.0 英文对白漫剧 skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) | [英文对白版说明][en-storyboard-guide] |
-| 电商信息流视频复制 skill | [下载电商信息流视频复制 skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) | [电商视频复制说明][ecommerce-guide] |
+| Seedance 2.0 电商信息流视频复制 skill | [下载 Seedance 2.0 电商信息流视频复制 skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) | [Seedance 2.0 电商视频复制说明][ecommerce-guide] |
 
 每个 ZIP 包含独立的 Skill 文件夹、`SKILL.md` 和该流程所需的参考资料及脚本。下载后解压，按所用客户端的 Skill 导入方式使用；客户端功能以实际提供的入口为准。
 
@@ -84,6 +84,7 @@ EXE 与两种 DMG 均自带 Python 运行环境。要确认 Mac 型号，点「�
 | 计划中的独立流程 | 当前状态 |
 | --- | --- |
 | MAGI 2 制作流程 | 尚未上线 |
+| HappyWan 制作流程 | 尚未上线 |
 
 ## v2.9.1 的验收范围
 
@@ -105,7 +106,7 @@ v2.9.1 在 Windows 上运行了 353 项自动化测试，全部通过。随后�
 - [Seedance 2.5 storyboard Skill v1.0.27 ZIP](downloads/produce-sd25-drama-storyboards.zip) · [Guide][sd25-guide] · English dialogue, up to 130 spoken words per group
 - [Seedance 2.0 Chinese-dialogue motion comic skill ZIP](downloads/chinese-dialogue-motion-comic-skill.zip) · [Guide][zh-storyboard-guide]
 - [Seedance 2.0 English-dialogue motion comic skill ZIP](downloads/english-dialogue-motion-comic-skill.zip) · [Guide][en-storyboard-guide]
-- [E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
+- [Seedance 2.0 E-commerce feed video copying skill ZIP](downloads/ecommerce-feed-video-copy-skill.zip) · [Guide][ecommerce-guide]
 
 The standalone Seedance 2.0 packages are **Chinese v14.8.12** and **English v14.10.8**. Both use 8 panels for one or two short lines, 6 for longer/performance-heavy dialogue, 9–12 for silent fights, and 9–10 for other silent material. Every complete group has at least 6 meaningful panels. The Chinese cap is 80 spoken characters; English stays at 60 spoken words. Select **15 seconds** per group in the generator; this is a submission setting, not the edit runtime. Strict checks now enforce upload filenames, board order and shot-to-plate bindings. See the [standalone Skill changelog][changes].
 
@@ -122,7 +123,7 @@ The standalone Seedance 2.0 packages are **Chinese v14.8.12** and **English v14.
 
 **[Windows x64 EXE][win-exe] · [Mac DMG for Apple silicon][mac-arm] · [Mac DMG for Intel][mac-intel]**
 
-[All v2.9.1 downloads and release notes][release] · [Original Windows ZIP][trial] · [User guide][guide] · [E-commerce recreation guide][ecommerce-guide] · [Changelog][changes] · [Workbench source][source]
+[All v2.9.1 downloads and release notes][release] · [Original Windows ZIP][trial] · [User guide][guide] · [Seedance 2.0 E-commerce recreation guide][ecommerce-guide] · [Changelog][changes] · [Workbench source][source]
 
 1. Choose the download for your computer. On Windows x64, run the EXE installer and open **Comic Sequence Studio** from the Start menu. This installer has no publisher signature. On Mac, choose **Apple menu → About This Mac** to check the chip, open the matching DMG and drag the app into **Applications**. The EXE and both DMGs include Python. On Mac, the Director Desk opens a bundled local page in the default browser. The Mac app is ad hoc signed and has not been notarized by Apple. If macOS blocks the first launch, see [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
 
@@ -141,6 +142,7 @@ For the original Windows ZIP, the Windows job passed all 353 automated tests, in
 | Independent production workflow | Status |
 | --- | --- |
 | MAGI 2 | Unreleased |
+| HappyWan | Unreleased |
 
 [installer-win-job]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46141045977/job/140966872648
 [installer-mac-run]: https://github.com/a18714466979-cmd/Comic-Sequence-Studio/actions/runs/46141577610

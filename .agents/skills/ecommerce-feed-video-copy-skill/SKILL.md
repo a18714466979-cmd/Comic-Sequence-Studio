@@ -3,7 +3,7 @@ name: ecommerce-feed-video-copy-skill
 description: Copy ecommerce advertisements, product demonstrations, social-commerce clips, and other commercial reference videos into detailed source-faithful shot breakdowns, high-definition color storyboard groups in the user-selected 9:16 or 16:9 format, redesigned one-person-per-sheet character turnarounds, product-gated asset plans, Chinese-field production notes, and validated delivery packages. Use when the user asks to 复制电商视频, 复刻带货视频, 按参考广告做故事板, 拆解产品短视频, 保留原视频对白与表演, 生成电商视频资产, or continue the established ecommerce reference-video copying workflow.
 ---
 
-# Copy Ecommerce Reference Videos
+# Seedance 2.0 电商信息流视频复制 skill
 
 Turn an ecommerce reference video into independently usable storyboard groups and their supporting assets. Preserve source-video content, product identity, performance, dialogue, and continuity while giving the video model unambiguous visual instructions.
 
