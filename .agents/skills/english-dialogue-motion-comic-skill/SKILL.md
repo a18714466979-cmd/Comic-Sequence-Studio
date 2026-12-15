@@ -2,7 +2,7 @@
 name: english-dialogue-motion-comic-skill
 description: Convert AI drama, motion-comic, or cinematic short-form scripts and approved continuity references into detailed shot breakdowns, continuity-locked asset plans, locked monochrome 16:9 line-art storyboard groups, high-resolution production assets, Chinese-field production notes, and validated ZIP delivery packages. Use when the user asks to 按漫剧自动故事板标准执行, 自动做故事板和资产, 拆详细分镜, 生成高清线稿故事板, 补充全集人物资产、规划或复用单组人物/道具/场景资产, 修正连续性, 整理分组交付包, or continue the established AI-video storyboard workflow.
 ---
-# AI 漫剧故事板制片流程
+# Seedance 2.0 英文对白漫剧 skill
 
 版本：14.10.8。完整生产任务使用 Seedance 2.0（SD2）。
 
